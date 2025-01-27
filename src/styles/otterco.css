@@ -1,0 +1,269 @@
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-ExtraLight.woff2') format('woff2'),
+        url('./fonts/Otterco-ExtraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-Bold.woff2') format('woff2'),
+        url('./fonts/Otterco-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-ExtraBold.woff2') format('woff2'),
+        url('./fonts/Otterco-ExtraBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-ExtraBoldItalic.woff2') format('woff2'),
+        url('./fonts/Otterco-ExtraBoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-ExtraLightItalic.woff2') format('woff2'),
+        url('./fonts/Otterco-ExtraLightItalic.woff') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-BoldItalic.woff2') format('woff2'),
+        url('./fonts/Otterco-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-Light.woff2') format('woff2'),
+        url('./fonts/Otterco-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-LightItalic.woff2') format('woff2'),
+        url('./fonts/Otterco-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-Regular.woff2') format('woff2'),
+        url('./fonts/Otterco-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-MediumItalic.woff2') format('woff2'),
+        url('./fonts/Otterco-MediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-Italic.woff2') format('woff2'),
+        url('./fonts/Otterco-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-Medium.woff2') format('woff2'),
+        url('./fonts/Otterco-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-BoldItalic.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-ThinItalic.woff2') format('woff2'),
+        url('./fonts/Otterco-ThinItalic.woff') format('woff');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-Bold.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-ExtraBoldItalic.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-ExtraBoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-SemiBoldItalic.woff2') format('woff2'),
+        url('./fonts/Otterco-SemiBoldItalic.woff') format('woff');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-SemiBold.woff2') format('woff2'),
+        url('./fonts/Otterco-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-ExtraBold.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-ExtraBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco';
+    src: url('./fonts/Otterco-Thin.woff2') format('woff2'),
+        url('./fonts/Otterco-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-LightItalic.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-Italic.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-MediumItalic.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-MediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-ExtraLight.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-ExtraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-Medium.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-Light.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-ExtraLightItalic.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-ExtraLightItalic.woff') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-SemiBold.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-SemiBoldItalic.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-SemiBoldItalic.woff') format('woff');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Otterco Display';
+    src: url('./fonts/OttercoDisplay-Regular.woff2') format('woff2'),
+        url('./fonts/OttercoDisplay-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
