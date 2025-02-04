@@ -1,0 +1,182 @@
+.numbers-wrapper {
+    padding: 135px 40px 95px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    @media #{$sm-layout} {
+        padding: vw(130px, $base-sm-vw) vw(30px, $base-sm-vw) vw(68px, $base-sm-vw);
+    }
+
+    @media #{$lg-layout} {
+        padding: vw(135px, $base-lg-vw) vw(40px, $base-lg-vw) vw(95px, $base-lg-vw);
+    }
+
+    .numbers-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 28px;
+        padding-bottom: 106px;
+
+        @media #{$sm-layout} {
+            gap: vw(28px, $base-sm-vw);
+            padding-bottom: vw(70px, $base-sm-vw);
+        }
+
+        @media #{$lg-layout} {
+            gap: vw(28px, $base-lg-vw);
+            padding-bottom: vw(106px, $base-lg-vw);
+        }
+
+        h1 {
+            color: #000;
+            font-size: 26px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 24px;
+
+            @media #{$sm-layout} {
+                font-size: vw(26px, $base-sm-vw);
+                line-height: vw(24px, $base-sm-vw);
+            }
+
+            @media #{$lg-layout} {
+                font-size: vw(26px, $base-lg-vw);
+                line-height: vw(24px, $base-lg-vw);
+            }
+        }
+
+        p {
+            color: #757370;
+            font-family: "DM Sans";
+            font-size: 13px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 18px;
+            letter-spacing: -0.39px;
+
+            max-width: 330px;
+
+            @media #{$sm-layout} {
+                font-size: vw(13px, $base-sm-vw);
+                line-height: vw(18px, $base-sm-vw);
+                letter-spacing: vw(-0.39px, $base-sm-vw);
+
+                max-width: vw(294px, $base-sm-vw);
+            }
+
+            @media #{$lg-layout} {
+                font-size: vw(13px, $base-lg-vw);
+                line-height: vw(18px, $base-lg-vw);
+                letter-spacing: vw(-0.39px, $base-lg-vw);
+
+                max-width: vw(330px, $base-lg-vw);
+            }
+        }
+    }
+
+    .counters-wrapper {
+        max-width: 840px;
+
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 130px;
+
+        margin: auto;
+
+        padding-bottom: 70px;
+
+        @media #{$sm-layout} {
+            max-width: none;
+            padding-bottom: vw(70px, $base-sm-vw);
+            gap: vw(50px, $base-sm-vw);
+
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        @media #{$lg-layout} {
+            max-width: vw(840px, $base-lg-vw);
+            padding-bottom: vw(70px, $base-lg-vw);
+            gap: vw(130px, $base-lg-vw);
+        }
+
+        .number-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+
+            @media #{$sm-layout} {
+                gap: vw(12px, $base-sm-vw);
+            }
+    
+            @media #{$lg-layout} {
+                gap: vw(12px, $base-lg-vw);
+            }
+
+
+            .number {
+                color: #A6947C;
+                font-size: 34px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: 38px;
+
+                @media #{$sm-layout} {
+                    font-size: vw(34px, $base-sm-vw);
+                    line-height: vw(38px, $base-sm-vw);
+                }
+    
+                @media #{$lg-layout} {
+                    font-size: vw(34px, $base-lg-vw);
+                    line-height: vw(38px, $base-lg-vw);
+                }
+            }
+
+            .description {
+                color: #757370;
+
+                text-align: center;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: 20px;
+
+                @media #{$sm-layout} {
+                    font-size: vw(16px, $base-sm-vw);
+                    line-height: vw(20px, $base-sm-vw);
+                }
+    
+                @media #{$lg-layout} {
+                    font-size: vw(16px, $base-lg-vw);
+                    line-height: vw(20px, $base-lg-vw);
+                }
+            }
+
+        }
+
+    }
+
+    .cta-btn{
+        color: #281628;
+
+        text-align: center;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 800;
+        line-height: 22px;
+
+        @media #{$sm-layout} {
+            font-size: vw(14px, $base-sm-vw);
+            line-height: vw(20px, $base-sm-vw);
+        }
+
+        @media #{$lg-layout} {
+            font-size: vw(14px, $base-lg-vw);
+            line-height: vw(20px, $base-lg-vw);
+        }
+    }
+}

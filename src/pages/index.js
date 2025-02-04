@@ -1,4 +1,9 @@
+import About from "@/containers/About";
+import Footer from "@/containers/Footer";
+import Hero from "@/containers/Hero";
 import Navbar from "@/containers/Navbar";
+import Numbers from "@/containers/Numbers";
+import Partner from "@/containers/Partner";
 import Head from "next/head";
 
 export default function Home() {
@@ -13,13 +18,14 @@ export default function Home() {
       <div>
         <main>
 
-          <Navbar/>
-
+          <Navbar />
+          <Hero />
+          <About />
+          <Numbers />
+          <Partner />
 
         </main>
-        <footer >
-        
-        </footer>
+        <Footer />
       </div>
     </>
   );

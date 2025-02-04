@@ -1,14 +1,19 @@
 .navbar-wrapper {
+    width: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+
     display: flex;
-    padding: 40px 26px;
+    padding: 26px 40px;
     justify-content: space-between;
 
     @media #{$sm-layout} {
-        padding: vw(33px, $base-sm-vw) vw(24px, $base-sm-vw);
+        padding: vw(24px, $base-sm-vw) vw(33px, $base-sm-vw);
     }
 
     @media #{$lg-layout} {
-        padding: vw(40px, $base-lg-vw) vw(26px, $base-lg-vw);
+        padding: vw(26px, $base-lg-vw) vw(40px, $base-lg-vw);
     }
 
     .logo-wrapper {
