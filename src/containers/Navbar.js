@@ -11,9 +11,9 @@ const Navbar = () => {
             </div>
 
             <div className="links-wrapper">
-                <button>About</button>
-                <button>Partner with Us</button>
-                <button>Contact</button>
+                <button className="scrolltoAbout">About</button>
+                <button className="scrolltoPartner">Partner with Us</button>
+                <button className="scrolltoContact">Contact</button>
             </div>
         </header>
 

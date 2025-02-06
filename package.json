@@ -9,12 +9,18 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@lottiefiles/react-lottie-player": "^3.6.0",
     "bootstrap": "^5.3.3",
-    "next": "15.1.6",
-    "react": "^19.0.0",
+    "embla-carousel-react": "^8.5.2",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.20",
+    "next": "14.2.5",
+    "react": "^18",
     "react-bootstrap": "^2.10.9",
-    "react-dom": "^19.0.0",
-    "sass": "^1.83.4"
+    "react-countup": "^6.5.3",
+    "react-dom": "^18",
+    "sass": "^1.83.4",
+    "split-type": "^0.3.4"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

@@ -1,15 +1,105 @@
+.gsapSlideInScroll, .hero-description {
+    opacity: 0;
+    transform: translateY(50%);
+}
+
+.gsapFadeInScroll{
+    opacity: 0;
+}
+
+.bg-animation {
+    position: absolute;
+    top: -50vw;
+    left: -50vw;
+    width: 170vw;
+    height: 170vw;
+    z-index: -1;
+
+    background: linear-gradient(270deg, #FF8906, #FFA746, #FFC10F, #FFC164, #FFC5C8, #FFC5C5);
+    background-size: 110% 110%;
+
+    -webkit-animation: AnimationBg 10s ease infinite;
+    -moz-animation: AnimationBg 10s ease infinite;
+    animation: AnimationBg 10s ease infinite;
+
+    @media #{$sm-layout} {
+        width: 170vh;
+        height: 170vh;
+
+        left: -70vw;
+    }
+}
+
 @-webkit-keyframes AnimationBg {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
+    0%{
+        background-position:0% 50%
+    }
+    50%{
+        background-position:100% 50%;
+        transform: rotate(120deg);
+    }
+    70%{
+        background-position:100% 50%;
+        transform: rotate(260deg);
+    }
+    100%{
+        background-position:0% 50%;
+        transform: rotate(0deg);
+    }
 }
 @-moz-keyframes AnimationBg {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
+  0%{
+        background-position:0% 50%
+    }
+    50%{
+        background-position:100% 50%;
+        transform: rotate(120deg);
+    }
+    70%{
+        background-position:100% 50%;
+        transform: rotate(260deg);
+    }
+    100%{
+        background-position:0% 50%;
+        transform: rotate(0deg);
+    }
 }
 @keyframes AnimationBg {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
+    0%{
+        background-position:0% 50%
+    }
+    50%{
+        background-position:100% 50%;
+        transform: rotate(120deg);
+    }
+    70%{
+        background-position:100% 50%;
+        transform: rotate(260deg);
+    }
+    100%{
+        background-position:0% 50%;
+        transform: rotate(0deg);
+    }
+}
+
+.word {
+    -webkit-clip-path: polygon(0 0, 130% 0, 100% 110%, 0 100%);
+    clip-path: polygon(0 0, 130% 0, 100% 110%, 0 100%);
+}
+
+
+.word-text {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: all 1s;
+}
+
+.panel-one{
+    position: relative;
+    z-index: 10;
+}
+
+.panel-two{
+    position: relative;
+    z-index: 20;
 }

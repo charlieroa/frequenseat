@@ -92,6 +92,8 @@
         padding-bottom: 83px;
 
         @media #{$sm-layout} {
+            display: none;
+
             max-width: none;
             padding-bottom: vw(70px, $base-sm-vw);
             gap: vw(49px, $base-sm-vw);
@@ -105,79 +107,148 @@
             gap: vw(49px, $base-lg-vw);
         }
 
-        .partner-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+    }
+
+    .partner-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @media #{$sm-layout} {
+            width: 90%;
+        }
+
+        .media-wrapper {
+            margin-bottom: 32px;
+            border-radius: 14px;
+            width: 329px;
+            overflow: hidden;
+            position: relative;
+
+            transition: all 0.5s;
+
+
+            @media #{$sm-layout} {
+                width: 100%;
+            }
+    
+            @media #{$lg-layout} {
+                width: vw(329px, $base-lg-vw);
+            }
+
+
+            @media #{$sm-layout} {
+                border-radius: vw(14px, $base-sm-vw);
+                margin-bottom: vw(32px, $base-sm-vw);
+            }
+
+            @media #{$lg-layout} {
+                border-radius: vw(14px, $base-lg-vw);
+                margin-bottom: vw(32px, $base-lg-vw);
+            }
+
+            &:hover{
+                @media #{$sm-layout} {
+                    border-radius: vw(40px, $base-sm-vw);
+                }
+
+                @media #{$lg-layout} {
+                    border-radius: vw(40px, $base-lg-vw);
+                }
+
+                img{
+                    opacity: 0;
+                }
+                video{
+                    opacity: 1;
+                }
+            }
 
             img {
                 width: 100%;
                 height: auto;
 
-                margin-bottom: 32px;
+                transition: all 0.5s;
+            }
+
+            video{
+                position: absolute;
+                width: 105%;
+                height: 105%;
+                object-fit: cover;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                margin: auto;
+
+                // border-radius: 14px;
+
+                opacity: 0;
+                transition: all 0.5s;
+
+                // @media #{$sm-layout} {
+                //     border-radius: vw(14px, $base-sm-vw);
+                // }
+
+                // @media #{$lg-layout} {
+                //     border-radius: vw(14px, $base-lg-vw);
+                // }
+            }
+        }
+
+
+
+        .content {
+
+            .title {
+                text-align: center;
+                color: #281628;
+                font-size: 26px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: 30px;
+
+                margin-bottom: 20px;
 
                 @media #{$sm-layout} {
-                    margin-bottom: vw(32px, $base-sm-vw);
+                    font-size: vw(26px, $base-sm-vw);
+                    line-height: vw(30px, $base-sm-vw);
+
+                    margin-bottom: vw(20px, $base-sm-vw);
                 }
 
                 @media #{$lg-layout} {
-                    margin-bottom: vw(32px, $base-lg-vw);
+                    font-size: vw(26px, $base-lg-vw);
+                    line-height: vw(30px, $base-lg-vw);
+
+                    margin-bottom: vw(20px, $base-lg-vw);
                 }
             }
 
-            .content {
+            .description {
+                color: #000;
+                font-family: "DM Sans";
+                text-align: center;
+                font-size: 11px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 16px;
+                letter-spacing: -0.33px;
 
-                .title {
-                    text-align: center;
-                    color: #281628;
-                    font-size: 26px;
-                    font-style: normal;
-                    font-weight: 700;
-                    line-height: 30px;
-
-                    margin-bottom: 20px;
-
-                    @media #{$sm-layout} {
-                        font-size: vw(26px, $base-sm-vw);
-                        line-height: vw(30px, $base-sm-vw);
-
-                          margin-bottom: vw(20px, $base-sm-vw);
-                    }
-
-                    @media #{$lg-layout} {
-                        font-size: vw(26px, $base-lg-vw);
-                        line-height: vw(30px, $base-lg-vw);
-
-                        margin-bottom: vw(20px, $base-lg-vw);
-                    }
+                @media #{$sm-layout} {
+                    font-size: vw(11px, $base-sm-vw);
+                    line-height: vw(16px, $base-sm-vw);
+                    letter-spacing: vw(-0.33px, $base-sm-vw);
                 }
 
-                .description {
-                    color: #000;
-                    font-family: "DM Sans";
-                    text-align: center;
-                    font-size: 11px;
-                    font-style: normal;
-                    font-weight: 400;
-                    line-height: 16px;
-                    letter-spacing: -0.33px;
-
-                    @media #{$sm-layout} {
-                        font-size: vw(11px, $base-sm-vw);
-                        line-height: vw(16px, $base-sm-vw);
-                        letter-spacing: vw(-0.33px, $base-sm-vw);
-                    }
-
-                    @media #{$lg-layout} {
-                        font-size: vw(11px, $base-lg-vw);
-                        line-height: vw(16px, $base-lg-vw);
-                        letter-spacing: vw(-0.33px, $base-lg-vw);
-                    }
+                @media #{$lg-layout} {
+                    font-size: vw(11px, $base-lg-vw);
+                    line-height: vw(16px, $base-lg-vw);
+                    letter-spacing: vw(-0.33px, $base-lg-vw);
                 }
             }
-
-
         }
+
 
     }
 
@@ -198,6 +269,28 @@
         @media #{$lg-layout} {
             font-size: vw(14px, $base-lg-vw);
             line-height: vw(20px, $base-lg-vw);
+        }
+    }
+
+    .cta-btn {
+        padding: 0 16px;
+        transition: all 0.5s;
+
+        @media #{$sm-layout} {
+            margin-top: vw(70px, $base-sm-vw);
+        }
+
+        @media #{$sm-layout} {
+            padding: vw(2px, $base-sm-vw) vw(16px, $base-sm-vw);
+        }
+
+        @media #{$lg-layout} {
+            padding: vw(2px, $base-lg-vw) vw(16px, $base-lg-vw);
+        }
+
+        &:hover {
+            background: #FF6405;
+            color: black;
         }
     }
 }

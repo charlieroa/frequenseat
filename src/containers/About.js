@@ -10,29 +10,30 @@ import tab3 from "@/assets/img/about/our-team.png"
 const About = () => {
 
     return (
-        <div className="about-wrapper">
+        <div className="about-wrapper" id="about">
 
             <div className="about-heading">
-                <h1>About Us</h1>
-                <p>Artists, music enthusiasts, and subject matter experts from different disciplines are welcome to create a new story and a new song every year. </p>
+                <h1 className="wordsUp">About Us</h1>
+                <p className="gsapSlideInScroll">Artists, music enthusiasts, and subject matter experts from different disciplines are welcome to create a new story and a new song every year. </p>
             </div>
 
             <Tabs
                 defaultActiveKey="OurGathering"
                 transition={false}
                 id="about-us-tabs"
+                className="gsapSlideInScroll"
             >
                 <Tab eventKey="OurGathering" title="Our Gathering">
                     <div className="content">
-                        <div className="imageWrapper">
+                        <div className="imageWrapper gsapFadeInScroll">
                             <Image src={tab1} alt="Event"></Image>
                         </div>
                         <div className="about">
-                            <h2>Our Gathering</h2>
-                            <p>
+                            <h2 className="wordsUp">Our Gathering</h2>
+                            <p className="gsapSlideInScroll">
                                 Frequent Seat is a 2 day annual gathering in downtown Miami that transcends the festival experience. Our event aims to connect creators and fans in a multi-format meaningful and intime experiences, celebrating music and the stories it inspires.
                             </p>
-                            <p className="list">
+                            <p className="list gsapSlideInScroll">
                                 Conversation Panels <br/>
                                 Storytelling Contest <br/>
                                 Live Music Performances <br/>

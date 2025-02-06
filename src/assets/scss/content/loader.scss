@@ -1,0 +1,23 @@
+.loader-wrapper {
+    width: 100%;
+    height: 100svh;
+    top: 0;
+    left: 0;
+    position: fixed;
+    background-color: rgb(170, 170, 170);
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    @media #{$sm-layout} {
+        padding: vw(24px, $base-sm-vw) vw(40px, $base-sm-vw);
+    }
+
+    @media #{$lg-layout} {
+        padding: vw(26px, $base-lg-vw) vw(40px, $base-lg-vw);
+    }
+}

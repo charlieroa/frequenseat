@@ -6,11 +6,11 @@
     align-items: center;
 
     @media #{$sm-layout} {
-        padding: vw(130px, $base-sm-vw) vw(30px, $base-sm-vw) vw(68px, $base-sm-vw);
+        padding: vw(130px, $base-sm-vw) vw(30px, $base-sm-vw) vw(130px, $base-sm-vw);
     }
 
     @media #{$lg-layout} {
-        padding: vw(135px, $base-lg-vw) vw(40px, $base-lg-vw) vw(95px, $base-lg-vw);
+        padding: vw(135px, $base-lg-vw) vw(40px, $base-lg-vw) vw(135px, $base-lg-vw);
     }
 
     .numbers-heading {
@@ -90,6 +90,8 @@
         padding-bottom: 70px;
 
         @media #{$sm-layout} {
+            display: none;
+            
             max-width: none;
             padding-bottom: vw(70px, $base-sm-vw);
             gap: vw(50px, $base-sm-vw);
@@ -103,59 +105,59 @@
             gap: vw(130px, $base-lg-vw);
         }
 
-        .number-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
+    }
+
+    .number-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+
+        @media #{$sm-layout} {
+            gap: vw(12px, $base-sm-vw);
+        }
+
+        @media #{$lg-layout} {
+            gap: vw(12px, $base-lg-vw);
+        }
+
+
+        .number {
+            color: #A6947C;
+            font-size: 34px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 38px;
 
             @media #{$sm-layout} {
-                gap: vw(12px, $base-sm-vw);
+                font-size: vw(34px, $base-sm-vw);
+                line-height: vw(38px, $base-sm-vw);
             }
-    
+
             @media #{$lg-layout} {
-                gap: vw(12px, $base-lg-vw);
+                font-size: vw(34px, $base-lg-vw);
+                line-height: vw(38px, $base-lg-vw);
+            }
+        }
+
+        .description {
+            color: #757370;
+
+            text-align: center;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 20px;
+
+            @media #{$sm-layout} {
+                font-size: vw(16px, $base-sm-vw);
+                line-height: vw(20px, $base-sm-vw);
             }
 
-
-            .number {
-                color: #A6947C;
-                font-size: 34px;
-                font-style: normal;
-                font-weight: 700;
-                line-height: 38px;
-
-                @media #{$sm-layout} {
-                    font-size: vw(34px, $base-sm-vw);
-                    line-height: vw(38px, $base-sm-vw);
-                }
-    
-                @media #{$lg-layout} {
-                    font-size: vw(34px, $base-lg-vw);
-                    line-height: vw(38px, $base-lg-vw);
-                }
+            @media #{$lg-layout} {
+                font-size: vw(16px, $base-lg-vw);
+                line-height: vw(20px, $base-lg-vw);
             }
-
-            .description {
-                color: #757370;
-
-                text-align: center;
-                font-size: 16px;
-                font-style: normal;
-                font-weight: 700;
-                line-height: 20px;
-
-                @media #{$sm-layout} {
-                    font-size: vw(16px, $base-sm-vw);
-                    line-height: vw(20px, $base-sm-vw);
-                }
-    
-                @media #{$lg-layout} {
-                    font-size: vw(16px, $base-lg-vw);
-                    line-height: vw(20px, $base-lg-vw);
-                }
-            }
-
         }
 
     }
@@ -177,6 +179,28 @@
         @media #{$lg-layout} {
             font-size: vw(14px, $base-lg-vw);
             line-height: vw(20px, $base-lg-vw);
+        }
+    }
+
+    .cta-btn {
+        padding: 0 16px;
+        transition: all 0.5s;
+
+        @media #{$sm-layout} {
+            margin-top: vw(70px, $base-sm-vw);
+        }
+    
+        @media #{$sm-layout} {
+            padding: vw(2px, $base-sm-vw) vw(16px, $base-sm-vw);
+        }
+    
+        @media #{$lg-layout} {
+            padding: vw(2px, $base-lg-vw) vw(16px, $base-lg-vw);
+        }
+    
+        &:hover {
+            background: #FF6405;
+            color: black;
         }
     }
 }
