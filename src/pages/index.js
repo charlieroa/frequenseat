@@ -10,6 +10,8 @@ import Head from "next/head";
 import Image from "next/image";
 
 import icon from "@/assets/img/hero/icon.svg"
+import lottie from "@/assets/lotties/Frequent_ICONO.json"
+
 
 import { useEffect, useRef, useState } from "react";
 
@@ -20,12 +22,14 @@ import { ScrollToPlugin } from "gsap/dist/ScrollToPlugin";
 import { ReactLenis, useLenis } from 'lenis/react'
 
 import SplitType from 'split-type'
+import { Player } from "@lottiefiles/react-lottie-player";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default function Home() {
 
   const [showLLoader, setShowLLoader] = useState(false)
+  const [showIcon, setShowIcon] = useState(false)
 
   const rootRef = useRef();
 
@@ -124,6 +128,7 @@ export default function Home() {
 
       setTimeout(function () {
         setShowLLoader(false)
+        setShowIcon(true)
       }, 11500);
 
       tlLoader.to(wordsHero, {
@@ -261,7 +266,19 @@ export default function Home() {
             <Navbar />
 
             <div className="float-icon-wrapper">
-              <Image src={icon} alt="Frequent Seat Icon" />
+              {
+                showIcon ?
+                  <Player
+                    autoplay={true}
+                    keepLastFrame={true}
+                    src={lottie}
+                    speed={1}
+                  />
+                  :
+                  <></>
+              }
+
+              {/* <Image src={icon} alt="Frequent Seat Icon" /> */}
             </div>
 
             <div className="panel-one">

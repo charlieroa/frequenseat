@@ -75,6 +75,14 @@ p {
         right: vw(78px, $base-lg-vw);
     }
 
+    @media #{$sm-layout} {
+        width: vw(33px, $base-sm-vw);
+    }
+
+    @media #{$lg-layout} {
+        width: vw(33px, $base-lg-vw);
+    }
+
     img {
         width: 33px;
         height: auto;
