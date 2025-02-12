@@ -192,16 +192,16 @@ export default function Home() {
 
       // Hide Navbar 
 
-      gsap.to(['.navbar-wrapper', ".float-icon-wrapper"], {
-        opacity: 0,
-        scrollTrigger: {
-          trigger: ".footer-wrapper",
-          start: "top bottom", // the default values
-          end: "top 75%",
-          scrub: true,
-          // markers: true,
-        },
-      })
+      // gsap.to(['.navbar-wrapper', ".float-icon-wrapper"], {
+      //   opacity: 0,
+      //   scrollTrigger: {
+      //     trigger: ".footer-wrapper",
+      //     start: "top bottom", // the default values
+      //     end: "top 75%",
+      //     scrub: true,
+      //     // markers: true,
+      //   },
+      // })
 
       const footerInputs = document.querySelectorAll(".input-wrapper")
 
@@ -265,6 +265,7 @@ export default function Home() {
 
             <Navbar />
 
+            <a href="https://open.spotify.com/playlist/6HSgPZdMx8ZCQ6iugg1LSC?si=kJSzlXo6SFeOoQyWExQvDw" target="_blank" rel="noopener noreferrer">
             <div className="float-icon-wrapper">
               {
                 showIcon ?
@@ -280,6 +281,7 @@ export default function Home() {
 
               {/* <Image src={icon} alt="Frequent Seat Icon" /> */}
             </div>
+            </a>
 
             <div className="panel-one">
               <Hero />

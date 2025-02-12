@@ -23,15 +23,15 @@ const About = () => {
                 id="about-us-tabs"
                 className="gsapSlideInScroll"
             >
-                <Tab eventKey="OurGathering" title="Our Gathering">
+                <Tab eventKey="OurGathering" title="Our Purpose">
                     <div className="content">
                         <div className="imageWrapper gsapFadeInScroll">
                             <Image src={tab1} alt="Event"></Image>
                         </div>
                         <div className="about">
-                            <h2 className="wordsUp">Our Gathering</h2>
+                            <h2 className="wordsUp">Our Purpose</h2>
                             <p className="gsapSlideInScroll">
-                                Frequent Seat is a 2 day annual gathering in downtown Miami that transcends the festival experience. Our event aims to connect creators and fans in a multi-format meaningful and intime experiences, celebrating music and the stories it inspires.
+                            Frequent Seat is a celebration of the profound impact of music and the stories that arise when we experience it together. We are a collective of culture enthusiasts who aim to transcend de traditional festival experience, inspire thoughtful conversations, evoke emotions, and unveil new ways of perceiving our world.
                             </p>
                             <p className="list gsapSlideInScroll">
                                 Conversation Panels <br/>

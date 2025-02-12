@@ -42,7 +42,6 @@ const Footer = () => {
 
                                 <option value="Collaborate">Collaborate</option>
                                 <option value="Sponsor">Sponsor</option>
-                                <option value="hamster">Hamster</option>
                                 <option value="Press">Press</option>
                                 <option value="General Inquiry">General Inquiry</option>
                             </select>
@@ -56,9 +55,9 @@ const Footer = () => {
 
                         <div className="columns-wrapper">
                             <div className="column">
-                                <a href="https://www.instagram.com/latentestudio" target="_blank" rel="noopener noreferrer">Instagram</a>
-                                <a href="https://www.instagram.com/latentestudio" target="_blank" rel="noopener noreferrer">Facebook</a>
-                                <a href="https://www.instagram.com/latentestudio" target="_blank" rel="noopener noreferrer">Tik Tok</a>
+                                <a href="https://www.instagram.com/frequentseat/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                                <a href="https://business.facebook.com/latest/home?asset_id=571550056030964" target="_blank" rel="noopener noreferrer">Facebook</a>
+                                <a href="https://www.tiktok.com/@frequentseat" target="_blank" rel="noopener noreferrer">Tik Tok</a>
                                 <a href="https://open.spotify.com/playlist/6HSgPZdMx8ZCQ6iugg1LSC?si=kJSzlXo6SFeOoQyWExQvDw" target="_blank" rel="noopener noreferrer">Spotify</a>
                                 <a href="mailto:hello@frequentseat.com" target="_blank" rel="noopener noreferrer">hello@frequentseat.com</a>
 
@@ -89,8 +88,8 @@ const Footer = () => {
 
                 <div className="left-side-mobile">
                     <p>© {new Date().getFullYear()} Frequent Seat</p>
-                    <Link href={"/FS_Privacy Policy.pdf"} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>               
-                 </div>
+                    <Link href={"/FS_Privacy Policy.pdf"} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
+                </div>
 
                 <div className="right-side-mobile">
                     <Link href={"/FS_Terms&Conditions.pdf"} target="_blank" rel="noopener noreferrer">Terms and Conditions</Link>

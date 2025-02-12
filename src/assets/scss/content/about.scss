@@ -91,62 +91,59 @@
                 padding-bottom: vw(50px, $base-sm-vw);
             }
 
-            .nav-item:has(> .nav-link.active){
+            .nav-item:has(> .nav-link.active) {
                 &:hover {
                     background: transparent;
 
-                    
+
                 }
             }
 
             .nav-item {
-
+                position: relative;
                 padding: 0 16px;
-                transition: all 0.5s;
-
+                overflow: hidden;
+                transition: color 0.3s ease-in-out;
+            
                 @media #{$sm-layout} {
                     padding: 0 vw(16px, $base-sm-vw);
                 }
-
+            
                 @media #{$lg-layout} {
                     padding: 0 vw(16px, $base-lg-vw);
                 }
-
-                &:hover {
+            
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+                    width: 100%;
+                    height: 0;
                     background: #FF6405;
-
-                    button{
+                    transition: height 0.3s ease-in-out;
+                    z-index: -1; 
+                }
+            
+                &:hover:not(.active)::before {
+                    height: 100%;
+                }
+          
+                &:active::before,
+                &.active::before {
+                    height: 100%;
+                    transition: none;
+                }
+            
+                button {
+                    position: relative;
+                    z-index: 1;
+            
+                    &:hover {
                         color: black;
                     }
                 }
-
-                button {
-                    position: relative;
-
-                    // @media #{$lg-layout} {
-                    //     &:after {
-                    //         background-color: currentColor;
-                    //         bottom: -1px;
-                    //         content: "";
-                    //         height: 1px;
-                    //         left: 0;
-                    //         position: absolute;
-                    //         right: 0;
-                    //         transform: scaleX(0);
-                    //         transform-origin: right;
-                    //         transition: transform 1s cubic-bezier(.19, 1, .22, 1);
-                    //     }
-
-                    //     &:hover {
-                    //         &:after {
-                    //             transform: scaleX(1);
-                    //             transform-origin: left;
-                    //         }
-                    //     }
-                    // }
-                }
-
-
+            
                 .nav-link {
                     color: #BEB4AB;
                     text-align: center;
@@ -155,33 +152,36 @@
                     font-weight: 800;
                     line-height: 22px;
                     border: none;
-
                     border-bottom: 1px solid transparent;
-
-                    transition: all 0.5s;
-
                     padding: 0;
-
                     border-radius: 0;
-
+                    transition: color 0.3s ease-in-out, border-bottom 0.3s ease-in-out;
+            
                     @media #{$sm-layout} {
                         font-size: vw(14px, $base-sm-vw);
                         line-height: vw(22px, $base-sm-vw);
                     }
-
+            
                     @media #{$lg-layout} {
                         font-size: vw(14px, $base-lg-vw);
                         line-height: vw(22px, $base-lg-vw);
                     }
-
+            
+               
+                    &:hover {
+                        color: black;
+                        border-bottom: 1px solid #FF6405; 
+                    }
+            
                     &.active {
                         color: #281628;
                         background-color: transparent;
-                        border-bottom: 1px solid #281628;
-
+                        border-bottom: 1px solid #281628 !important;
+                        transition: none; 
                     }
                 }
-            }
+            }                                            
+
         }
     }
 
