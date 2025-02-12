@@ -131,7 +131,7 @@
             @media #{$sm-layout} {
                 width: 100%;
             }
-    
+
             @media #{$lg-layout} {
                 width: vw(329px, $base-lg-vw);
             }
@@ -147,7 +147,7 @@
                 margin-bottom: vw(32px, $base-lg-vw);
             }
 
-            &:hover{
+            &:hover {
                 @media #{$sm-layout} {
                     border-radius: vw(40px, $base-sm-vw);
                 }
@@ -156,10 +156,11 @@
                     border-radius: vw(40px, $base-lg-vw);
                 }
 
-                img{
+                img {
                     opacity: 0;
                 }
-                video{
+
+                video {
                     opacity: 1;
                 }
             }
@@ -171,7 +172,7 @@
                 transition: all 0.5s;
             }
 
-            video{
+            video {
                 position: absolute;
                 width: 105%;
                 height: 105%;
@@ -288,9 +289,25 @@
             padding: vw(2px, $base-lg-vw) vw(16px, $base-lg-vw);
         }
 
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 0;
+            background: #FF7927;
+            transition: height 0.3s ease-in-out;
+            z-index: -1;
+        }
+
         &:hover {
-            background: #FF6405;
-            color: black;
+            &::before {
+                height: 100%;
+            }
+
         }
     }
 }

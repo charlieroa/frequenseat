@@ -20,4 +20,16 @@
     @media #{$lg-layout} {
         padding: vw(26px, $base-lg-vw) vw(40px, $base-lg-vw);
     }
+
+    .lottieWrapper{
+        max-width: 1418px;
+
+        @media #{$sm-layout} {
+            max-width: vw(600px, $base-sm-vw);
+        }
+
+        @media #{$lg-layout} {
+            max-width: vw(600px, $base-lg-vw);
+        }
+    }
 }

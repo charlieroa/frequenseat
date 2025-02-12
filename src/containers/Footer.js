@@ -1,6 +1,50 @@
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const Footer = () => {
+
+    const [enviado, setEnviado] = useState(false);
+    const [error, setError] = useState(null);
+    const [formData, setFormData] = useState({
+        Name: '',
+        Company: '',
+        Email: '',
+        Message: '',
+        GetInvolved: '',
+    });
+
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+        setFormData({
+            ...formData,
+            [name]: value
+        });
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        // Envía el formulario a Netlify
+        try {
+            await fetch('/__forms.html', {
+                method: "POST",
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
+            });
+            setEnviado(true);
+            // Limpiar los campos del formulario
+            setFormData({
+                Name: '',
+                Company: '',
+                Email: '',
+                Message: '',
+                GetInvolved: '',
+            });
+        } catch (error) {
+            setError("An error occurred while submitting the form. Please try again later.");
+        }
+    };
+
 
     return (
         <footer className="footer-wrapper" id="contact">
@@ -14,22 +58,29 @@ const Footer = () => {
                         <p className="heading">Experience the songs at the center of our gathering and be part of the story that brings them to life.</p>
 
                         <p className="form-heading">Take a Seat</p>
-                        <form>
+                        <form
+                            id="takeASeatForm"
+                            name="takeASeat"
+                            onSubmit={handleSubmit}
+                        >
+                            <input type="hidden" name="bot-field" />
+                            <input type="hidden" name="form-name" value="takeASeat" />
+
                             <div className="fields-wrapper">
                                 <div className="input-wrapper">
-                                    <input type="text" placeholder="Name" />
+                                    <input type="text" placeholder="Name" required name="Name" value={formData.Name} onChange={handleChange}/>
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <input type="text" placeholder="Company" />
+                                    <input type="text" placeholder="Company" required name="Company" value={formData.Company} onChange={handleChange}/>
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <input type="email" placeholder="E-mail" />
+                                    <input type="email" placeholder="Email" required name="Email" value={formData.Email} onChange={handleChange}/>
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <input type="text" placeholder="Message" />
+                                    <input type="text" placeholder="Message" required name="Message" value={formData.Message} onChange={handleChange}/>
                                 </div>
 
                             </div>
@@ -37,7 +88,7 @@ const Footer = () => {
 
                             <button type="submit" className="btn-submit">Submit</button>
 
-                            <select name="pets" id="pet-select" className="drop-down">
+                            <select name="GetInvolved" id="get-involved-select" className="drop-down" required value={formData.GetInvolved} onChange={handleChange}>
                                 <option value="">How would you like to get involved?</option>
 
                                 <option value="Collaborate">Collaborate</option>
@@ -45,6 +96,19 @@ const Footer = () => {
                                 <option value="Press">Press</option>
                                 <option value="General Inquiry">General Inquiry</option>
                             </select>
+
+
+
+                            {error && (
+                                <p className="message-form" style={{ color: '#ff6a6a', marginTop: '20px' }}>
+                                    {error}
+                                </p>
+                            )}
+                            {enviado && !error && (
+                                <p className="message-form" style={{ color: 'black', marginTop: '20px' }}>
+                                    Thank you for reaching out. We will be in touch with you soon.
+                                </p>
+                            )}
                         </form>
 
                         {/* <p className="drop-down">How would you like to get involved?</p> */}

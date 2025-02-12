@@ -142,7 +142,7 @@ const Partner = () => {
 
 
 
-            <button className="cta-btn gsapSlideInScroll">Amplify your Impact</button>
+            <button className="cta-btn gsapSlideInScroll scrolltoContact">Amplify your Impact</button>
         </div>
 
     );

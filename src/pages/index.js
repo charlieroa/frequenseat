@@ -59,6 +59,8 @@ export default function Home() {
   useEffect(() => {
     let ctx = gsap.context(() => {
 
+      const mm = gsap.matchMedia();
+
       document.querySelectorAll('.scrolltoAbout').forEach((item) => {
         item.addEventListener('click', () => {
           gsap.to(window, { duration: 1, scrollTo: "#about" });
@@ -128,7 +130,7 @@ export default function Home() {
 
       setTimeout(function () {
         setShowLLoader(false)
-        setShowIcon(true)
+        // setShowIcon(true)
       }, 11500);
 
       tlLoader.to(wordsHero, {
@@ -192,16 +194,114 @@ export default function Home() {
 
       // Hide Navbar 
 
-      // gsap.to(['.navbar-wrapper', ".float-icon-wrapper"], {
-      //   opacity: 0,
-      //   scrollTrigger: {
-      //     trigger: ".footer-wrapper",
-      //     start: "top bottom", // the default values
-      //     end: "top 75%",
-      //     scrub: true,
-      //     // markers: true,
-      //   },
-      // })
+      gsap.to(['.navbar-wrapper'], {
+        opacity: 0,
+        scrollTrigger: {
+          trigger: ".footer-wrapper",
+          start: "top bottom", // the default values
+          end: "top 75%",
+          scrub: true,
+          // markers: true,
+        },
+      })
+
+      mm.add("(max-width: 1030px)", () => {
+        gsap.to([".float-icon-wrapper"], {
+          opacity: 0,
+          scrollTrigger: {
+            trigger: ".footer-wrapper",
+            start: "top bottom", // the default values
+            end: "top 75%",
+            scrub: true,
+            // markers: true,
+          },
+        })
+      });
+
+
+      // Navbar Items color 
+
+      ScrollTrigger.create({
+        trigger: ".hero-wrapper .hero-content",
+        start: "top 5%", // the default values
+        end: "bottom top",
+        // markers: true,
+        onEnter: () => {
+          console.log("enter")
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "black"
+          })
+        },
+
+        onLeave: () => {
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "#BEB4AB"
+          })
+        },
+
+        onEnterBack: () => {
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "black"
+          })
+        },
+
+        onLeaveBack: () => {
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "#BEB4AB"
+          })
+        },
+      });
+
+
+      ScrollTrigger.create({
+        trigger: ".partner-wrapper",
+        start: "top 5%", // the default values
+        end: "bottom top",
+        // markers: true,
+        onEnter: () => {
+          console.log("enter")
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "black"
+          })
+        },
+
+        onLeave: () => {
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "#BEB4AB"
+          })
+        },
+
+        onEnterBack: () => {
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "black"
+          })
+        },
+
+        onLeaveBack: () => {
+          const btn = document.querySelectorAll(".links-wrapper button")
+
+          btn.forEach((item) => {
+            item.style.color = "#BEB4AB"
+          })
+        },
+      });
+
+
+
 
       const footerInputs = document.querySelectorAll(".input-wrapper")
 
@@ -244,6 +344,21 @@ export default function Home() {
     return () => ctx.revert();
   }, [])
 
+
+  useEffect(() => {
+    const elemento = document.querySelector(".float-icon-wrapper");
+
+    elemento.addEventListener("mouseover", () => {
+      console.log("El mouse está sobre el elemento");
+      setShowIcon(true)
+    });
+
+    elemento.addEventListener("mouseout", () => {
+      console.log("El mouse salió del elemento");
+      setShowIcon(false)
+    });
+  }, [])
+
   return (
     <>
       <Head>
@@ -266,21 +381,21 @@ export default function Home() {
             <Navbar />
 
             <a href="https://open.spotify.com/playlist/6HSgPZdMx8ZCQ6iugg1LSC?si=kJSzlXo6SFeOoQyWExQvDw" target="_blank" rel="noopener noreferrer">
-            <div className="float-icon-wrapper">
-              {
-                showIcon ?
-                  <Player
-                    autoplay={true}
-                    keepLastFrame={true}
-                    src={lottie}
-                    speed={1}
-                  />
-                  :
-                  <></>
-              }
+              <div className="float-icon-wrapper">
+                {
+                  showIcon ?
+                    <Player
+                      autoplay={true}
+                      keepLastFrame={true}
+                      src={lottie}
+                      speed={1}
+                    />
+                    :
+                    <Image src={icon} alt="Frequent Seat Icon" />
+                }
 
-              {/* <Image src={icon} alt="Frequent Seat Icon" /> */}
-            </div>
+                {/* <Image src={icon} alt="Frequent Seat Icon" /> */}
+              </div>
             </a>
 
             <div className="panel-one">

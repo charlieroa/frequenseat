@@ -183,6 +183,7 @@
     }
 
     .cta-btn {
+
         padding: 0 16px;
         transition: all 0.5s;
 
@@ -197,10 +198,27 @@
         @media #{$lg-layout} {
             padding: vw(2px, $base-lg-vw) vw(16px, $base-lg-vw);
         }
+
+
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 0;
+            background: #FF7927;
+            transition: height 0.3s ease-in-out;
+            z-index: -1; 
+        }
     
         &:hover {
-            background: #FF6405;
-            color: black;
+            &::before{
+                height: 100%;
+            }
+
         }
     }
 }

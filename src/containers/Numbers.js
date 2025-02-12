@@ -134,7 +134,7 @@ const Numbers = () => {
                 </div>
             </section>
 
-            <button className="cta-btn gsapSlideInScroll">Get Involved</button>
+            <button className="cta-btn gsapSlideInScroll scrolltoPartner">Get Involved</button>
         </div>
 
     );

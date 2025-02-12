@@ -51,6 +51,7 @@
             font-style: normal;
             font-weight: 800;
             line-height: normal;
+            transition: all 0.3s;
 
             @media #{$sm-layout} {
                 font-size: vw(12px, $base-sm-vw);
