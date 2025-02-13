@@ -21,8 +21,11 @@
         padding: vw(26px, $base-lg-vw) vw(40px, $base-lg-vw);
     }
 
-    .lottieWrapper{
+    .lottieWrapper {
         max-width: 400px;
+
+        position: relative;
+        z-index: 1;
 
         @media #{$sm-layout} {
             max-width: vw(400px, $base-sm-vw);

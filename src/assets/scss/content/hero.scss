@@ -40,6 +40,9 @@
 
             padding: 102px 85px;
 
+            position: relative;
+            z-index: 1;
+
             @media #{$sm-layout} {
                 gap: vw(34px, $base-sm-vw);
                 padding: vw(96px, $base-sm-vw) vw(43px, $base-sm-vw);
