@@ -1,5 +1,5 @@
 import { Player } from "@lottiefiles/react-lottie-player";
-import lottie from "@/assets/lotties/Frequent_Logo.json"
+import lottie from "@/assets/lotties/FrequentLogo.json"
 
 const Loader = ({showLLoader}) => {
 

@@ -22,14 +22,14 @@
     }
 
     .lottieWrapper{
-        max-width: 1418px;
+        max-width: 400px;
 
         @media #{$sm-layout} {
-            max-width: vw(600px, $base-sm-vw);
+            max-width: vw(400px, $base-sm-vw);
         }
 
         @media #{$lg-layout} {
-            max-width: vw(600px, $base-lg-vw);
+            max-width: vw(400px, $base-lg-vw);
         }
     }
 }

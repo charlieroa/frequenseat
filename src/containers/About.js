@@ -79,6 +79,9 @@ const About = () => {
                                 Roberto Pinzón, Operations & Logistics <br/>
                                 Alejandro Lozano, Talent & Music Production <br/>
                             </p>
+                            <a href="https://dist8.com/" target="_blank" rel="noopener noreferrer">
+                            <button className="cta-btn">See more</button>
+                            </a>
                         </div>
                     </div>
                 </Tab>
