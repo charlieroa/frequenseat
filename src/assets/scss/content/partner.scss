@@ -147,23 +147,23 @@
                 margin-bottom: vw(32px, $base-lg-vw);
             }
 
-            &:hover {
-                @media #{$sm-layout} {
-                    border-radius: vw(40px, $base-sm-vw);
-                }
-
-                @media #{$lg-layout} {
-                    border-radius: vw(40px, $base-lg-vw);
-                }
-
-                img {
-                    opacity: 0;
-                }
-
-                video {
-                    opacity: 1;
+            @media #{$lg-layout} {
+                &:hover {
+                    @media #{$lg-layout} {
+                        border-radius: vw(40px, $base-lg-vw);
+                    }
+    
+                    img {
+                        opacity: 0;
+                    }
+    
+                    video {
+                        opacity: 1;
+                    }
                 }
             }
+
+            
 
             img {
                 width: 100%;
@@ -187,9 +187,9 @@
                 opacity: 0;
                 transition: all 0.5s;
 
-                // @media #{$sm-layout} {
-                //     border-radius: vw(14px, $base-sm-vw);
-                // }
+                @media #{$sm-layout} {
+                    display: none;
+                }
 
                 // @media #{$lg-layout} {
                 //     border-radius: vw(14px, $base-lg-vw);
