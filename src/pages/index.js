@@ -126,6 +126,9 @@ export default function Home() {
         ease: "power2.out",
         yPercent: -100,
         delay: 11,
+        onComplete: () => {
+          document.querySelector("body").classList.add("scroll-active")
+        },
       }, ">")
 
       setTimeout(function () {
