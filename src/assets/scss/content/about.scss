@@ -1,12 +1,22 @@
 .about-wrapper {
-    padding: 135px 40px 0;
+    // padding: 135px 40px 0;
+
+    // @media #{$sm-layout} {
+    //     padding: vw(130px, $base-sm-vw) vw(30px, $base-sm-vw) 0;
+    // }
+
+    // @media #{$lg-layout} {
+    //     padding: vw(135px, $base-lg-vw) vw(40px, $base-lg-vw) 0;
+    // }
+
+    padding: 135px 40px 120px;
 
     @media #{$sm-layout} {
-        padding: vw(130px, $base-sm-vw) vw(30px, $base-sm-vw) 0;
+        padding: vw(130px, $base-sm-vw) vw(30px, $base-sm-vw) vw(120px, $base-sm-vw);
     }
 
     @media #{$lg-layout} {
-        padding: vw(135px, $base-lg-vw) vw(40px, $base-lg-vw) 0;
+        padding: vw(135px, $base-lg-vw) vw(40px, $base-lg-vw) vw(120px, $base-lg-vw);
     }
 
     .about-heading {

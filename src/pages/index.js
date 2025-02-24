@@ -130,7 +130,7 @@ export default function Home({ data }) {
         yPercent: -100,
         delay: 11,
         onComplete: () => {
-          document.querySelector("body").classList.add("scroll-active")
+          document.querySelector(".frequent-main").classList.add("scroll-active")
         },
       }, ">")
 
@@ -375,7 +375,7 @@ export default function Home({ data }) {
       </Head>
       <ReactLenis root ref={lenisRef} autoRaf={false}>
         <div ref={rootRef}>
-          <main>
+          <main className="frequent-main">
 
             <h1 className="sr-only">Frequent Seat</h1>
             <h2 className="sr-only">Music is our meeting place and we have a seat waiting for you.</h2>
@@ -407,7 +407,7 @@ export default function Home({ data }) {
             <div className="panel-one">
               <Hero data={data.hero} />
               <About data={data.aboutUs} />
-              <Numbers data={data.statistics} />
+              {/* <Numbers data={data.statistics} /> */}
             </div>
 
 
