@@ -7,28 +7,28 @@ import {
 } from '../components/EmblaCarouselArrowButtons'
 import useEmblaCarousel from 'embla-carousel-react'
 
-const Numbers = () => {
+const Numbers = ({ data }) => {
 
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
-    
-        const {
-            prevBtnDisabled,
-            nextBtnDisabled,
-            onPrevButtonClick,
-            onNextButtonClick
-        } = usePrevNextButtons(emblaApi)
+
+    const {
+        prevBtnDisabled,
+        nextBtnDisabled,
+        onPrevButtonClick,
+        onNextButtonClick
+    } = usePrevNextButtons(emblaApi)
 
     return (
         <div className="numbers-wrapper">
             <div className="numbers-heading">
-                <h1 className="wordsUp">Why Frequent Seat?</h1>
-                <p className="gsapSlideInScroll">By evolving with the city, we can shape experiences that truly reflect Miami’s vibrant present and future.</p>
+                <h1 className="wordsUp">{data.title}</h1>
+                <p className="gsapSlideInScroll">{data.text}</p>
             </div>
 
             <div className="counters-wrapper gsapSlideInScroll">
                 <div className="number-item">
                     <h2 className="number">
-                        <CountUp duration={4} start={0} end={4500} decimal="," enableScrollSpy={true} scrollSpyOnce={true}>
+                        <CountUp duration={4} start={0} end={data.firstStatistics.number} decimal="," enableScrollSpy={true} scrollSpyOnce={true}>
 
                             {({ countUpRef }) => (
 
@@ -37,13 +37,13 @@ const Numbers = () => {
                             )}
                         </CountUp>
                     </h2>
-                    <p className="description">Attendees indoor impacted</p>
+                    <p className="description">{data.firstStatistics.about}</p>
                 </div>
 
                 <div className="number-item">
                     <h2 className="number">
 
-                        <CountUp duration={4} start={0} end={40000} decimal="," prefix="+" enableScrollSpy={true} scrollSpyOnce={true}>
+                        <CountUp duration={4} start={0} end={data.secondStatistics.number} decimal="," prefix="+" enableScrollSpy={true} scrollSpyOnce={true}>
                             {({ countUpRef }) => (
 
                                 <span ref={countUpRef} />
@@ -51,13 +51,13 @@ const Numbers = () => {
                             )}
                         </CountUp>
                     </h2>
-                    <p className="description">People exposed to outdoor brand experiences</p>
+                    <p className="description">{data.secondStatistics.about}</p>
                 </div>
 
                 <div className="number-item">
                     <h2 className="number">
 
-                        <CountUp duration={4} start={0} end={40} decimal="," prefix="+" suffix=" M" enableScrollSpy={true} scrollSpyOnce={true}>
+                        <CountUp duration={4} start={0} end={data.thirdStatistics.number} decimal="," prefix="+" suffix=" M" enableScrollSpy={true} scrollSpyOnce={true}>
                             {({ countUpRef }) => (
 
                                 <span ref={countUpRef} />
@@ -66,7 +66,7 @@ const Numbers = () => {
                         </CountUp>
 
                     </h2>
-                    <p className="description">Social media impressions</p>
+                    <p className="description">{data.thirdStatistics.about}</p>
                 </div>
 
             </div>
@@ -78,7 +78,7 @@ const Numbers = () => {
                         <div className='embla__slide'>
                             <div className="number-item">
                                 <h2 className="number">
-                                    <CountUp duration={4} start={0} end={4500} decimal="," enableScrollSpy={true} scrollSpyOnce={true}>
+                                    <CountUp duration={4} start={0} end={data.firstStatistics.number} decimal="," enableScrollSpy={true} scrollSpyOnce={true}>
 
                                         {({ countUpRef }) => (
 
@@ -87,14 +87,14 @@ const Numbers = () => {
                                         )}
                                     </CountUp>
                                 </h2>
-                                <p className="description">Attendees indoor impacted</p>
+                                <p className="description">{data.firstStatistics.about}</p>
                             </div>
                         </div>
                         <div className='embla__slide'>
                             <div className="number-item">
                                 <h2 className="number">
 
-                                    <CountUp duration={4} start={0} end={40000} decimal="," prefix="+" enableScrollSpy={true} scrollSpyOnce={true}>
+                                    <CountUp duration={4} start={0} end={data.secondStatistics.number} decimal="," prefix="+" enableScrollSpy={true} scrollSpyOnce={true}>
                                         {({ countUpRef }) => (
 
                                             <span ref={countUpRef} />
@@ -102,14 +102,14 @@ const Numbers = () => {
                                         )}
                                     </CountUp>
                                 </h2>
-                                <p className="description">People exposed to outdoor brand experiences</p>
+                                <p className="description">{data.secondStatistics.about}</p>
                             </div>
                         </div>
                         <div className='embla__slide'>
                             <div className="number-item">
                                 <h2 className="number">
 
-                                    <CountUp duration={4} start={0} end={40} decimal="," prefix="+" suffix=" M" enableScrollSpy={true} scrollSpyOnce={true}>
+                                    <CountUp duration={4} start={0} end={data.thirdStatistics.number} decimal="," prefix="+" suffix=" M" enableScrollSpy={true} scrollSpyOnce={true}>
                                         {({ countUpRef }) => (
 
                                             <span ref={countUpRef} />
@@ -118,7 +118,7 @@ const Numbers = () => {
                                     </CountUp>
 
                                 </h2>
-                                <p className="description">Social media impressions</p>
+                                <p className="description">{data.thirdStatistics.about}</p>
                             </div>
                         </div>
 
@@ -134,7 +134,7 @@ const Numbers = () => {
                 </div>
             </section>
 
-            <button className="cta-btn gsapSlideInScroll scrolltoPartner">Get Involved</button>
+            <button className="cta-btn gsapSlideInScroll scrolltoPartner">{data.buttonText}</button>
         </div>
 
     );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const Footer = () => {
+const Footer = ({ data }) => {
 
     const [enviado, setEnviado] = useState(false);
     const [error, setError] = useState(null);
@@ -103,9 +103,9 @@ const Footer = () => {
                 <div className="footer-content gsapFadeInScroll">
 
                     <div className="form-wrapper">
-                        <p className="heading">Experience the songs at the center of our gathering and be part of the story that brings them to life.</p>
+                        <p className="heading">{data.text}</p>
 
-                        <p className="form-heading">Take a Seat</p>
+                        <p className="form-heading">{data.formTitle}</p>
                         <form
                             id="takeASeatForm"
                             name="takeASeat"
@@ -167,11 +167,11 @@ const Footer = () => {
 
                         <div className="columns-wrapper">
                             <div className="column">
-                                <a href="https://www.instagram.com/frequentseat/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                                <a href="https://business.facebook.com/latest/home?asset_id=571550056030964" target="_blank" rel="noopener noreferrer">Facebook</a>
-                                <a href="https://www.tiktok.com/@frequentseat" target="_blank" rel="noopener noreferrer">Tik Tok</a>
-                                <a href="https://open.spotify.com/playlist/6HSgPZdMx8ZCQ6iugg1LSC?si=kJSzlXo6SFeOoQyWExQvDw" target="_blank" rel="noopener noreferrer">Spotify</a>
-                                <a href="mailto:hello@frequentseat.com" target="_blank" rel="noopener noreferrer">hello@frequentseat.com</a>
+                                <a href={data.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+                                <a href={data.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+                                <a href={data.social.tiktok} target="_blank" rel="noopener noreferrer">Tik Tok</a>
+                                <a href={data.social.spotify} target="_blank" rel="noopener noreferrer">Spotify</a>
+                                <a href={`mailto:${data.social.email}`} target="_blank" rel="noopener noreferrer">hello@frequentseat.com</a>
 
                             </div>
 
@@ -190,8 +190,8 @@ const Footer = () => {
             <div className="footer-bottom gsapFadeInScroll">
                 <div className="left-side">
                     <p>© {new Date().getFullYear()} Frequent Seat</p>
-                    <Link href={"/FS_Privacy Policy.pdf"} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
-                    <Link href={"/FS_Terms&Conditions.pdf"} target="_blank" rel="noopener noreferrer">Terms and Conditions</Link>
+                    <Link href={data.privacyPolicy} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
+                    <Link href={data.termsAndConditionsUrl} target="_blank" rel="noopener noreferrer">Terms and Conditions</Link>
                 </div>
 
                 <div className="right-side">
@@ -200,11 +200,11 @@ const Footer = () => {
 
                 <div className="left-side-mobile">
                     <p>© {new Date().getFullYear()} Frequent Seat</p>
-                    <Link href={"/FS_Privacy Policy.pdf"} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
+                    <Link href={data.privacyPolicy} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
                 </div>
 
                 <div className="right-side-mobile">
-                    <Link href={"/FS_Terms&Conditions.pdf"} target="_blank" rel="noopener noreferrer">Terms and Conditions</Link>
+                    <Link href={data.termsAndConditionsUrl} target="_blank" rel="noopener noreferrer">Terms and Conditions</Link>
                     <a href="https://www.instagram.com/latentestudio" target="_blank" rel="noopener noreferrer">Creative Strategy</a>
                 </div>
             </div>

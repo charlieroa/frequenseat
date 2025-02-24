@@ -26,7 +26,10 @@ import { Player } from "@lottiefiles/react-lottie-player";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-export default function Home() {
+import { createClient } from "next-sanity";
+import { apiVersion, dataset, projectId, useCdn } from '../../sanity/env';
+
+export default function Home({ data }) {
 
   const [showLLoader, setShowLLoader] = useState(false)
   const [showIcon, setShowIcon] = useState(false)
@@ -383,7 +386,7 @@ export default function Home() {
 
             <Navbar />
 
-            <a href="https://open.spotify.com/playlist/6HSgPZdMx8ZCQ6iugg1LSC?si=kJSzlXo6SFeOoQyWExQvDw" target="_blank" rel="noopener noreferrer">
+            <a href={data.floatingIcon.url} target="_blank" rel="noopener noreferrer">
               <div className="float-icon-wrapper">
                 {
                   showIcon ?
@@ -402,15 +405,15 @@ export default function Home() {
             </a>
 
             <div className="panel-one">
-              <Hero />
-              <About />
-              <Numbers />
+              <Hero data={data.hero} />
+              <About data={data.aboutUs} />
+              <Numbers data={data.statistics} />
             </div>
 
 
             <div className="panel-two">
-              <Partner />
-              <Footer />
+              <Partner data={data.partner} />
+              <Footer data={data.footer} />
             </div>
 
           </main>
@@ -420,3 +423,171 @@ export default function Home() {
     </>
   );
 }
+
+const client = createClient({
+  apiVersion,
+  dataset,
+  projectId,
+  useCdn,
+});
+
+export async function getServerSideProps() {
+
+  const hero = await client.fetch(
+    `*[_type == "hero"][0]{
+      title,
+      text
+    }`);
+
+  const aboutUs = await client.fetch(
+    `*[_type == "aboutUs"][0]{
+          title,
+          text,
+          ourPurpose {
+            image {
+              asset->{
+                url,
+                "blur": metadata.lqip,
+                "width": metadata.dimensions.width,
+                "height": metadata.dimensions.height,
+              },
+              alt
+            },
+            title,
+            about,
+            list
+          },
+          whyMiami {
+            image {
+              asset->{
+                url,
+                "blur": metadata.lqip,
+                "width": metadata.dimensions.width,
+                "height": metadata.dimensions.height,
+              },
+              alt
+            },
+            title,
+            about,
+            list
+          },
+          ourTeam {
+            image {
+              asset->{
+                url,
+                "blur": metadata.lqip,
+                "width": metadata.dimensions.width,
+                "height": metadata.dimensions.height,
+              },
+              alt
+            },
+            title,
+            about,
+            list,
+            button {
+              text,
+              url
+            }
+          }
+        }`
+  );
+
+  const statistics = await client.fetch(
+    `*[_type == "statistics"][0]{
+          title,
+          text,
+          firstStatistics {
+            number,
+            about
+          },
+          secondStatistics {
+            number,
+            about
+          },
+          thirdStatistics {
+            number,
+            about
+          },
+          buttonText
+        }`
+  );
+
+  const partner = await client.fetch(
+    `*[_type == "partner"][0]{
+          title,
+          text,
+          firstBenefit {
+            image {
+              asset->{
+                url,
+                "blur": metadata.lqip,
+                "width": metadata.dimensions.width,
+                "height": metadata.dimensions.height,
+              },
+              alt
+            },
+            title,
+            about
+          },
+          secondBenefit {
+            image {
+              asset->{
+                url,
+                "blur": metadata.lqip,
+                "width": metadata.dimensions.width,
+                "height": metadata.dimensions.height,
+              },
+              alt
+            },
+            title,
+            about
+          },
+          thirdBenefit {
+            image {
+              asset->{
+                url,
+                "blur": metadata.lqip,
+                "width": metadata.dimensions.width,
+                "height": metadata.dimensions.height,
+              },
+              alt
+            },
+            title,
+            about
+          },
+          buttonText
+        }`
+  );
+
+  const footer = await client.fetch(
+    `*[_type == "footer"][0]{
+          text,
+          formTitle,
+          social {
+            instagram,
+            facebook,
+            tiktok,
+            spotify,
+            email
+          },
+          "privacyPolicy": privacyPolicy.asset->url,
+          "termsAndConditionsUrl": termsAndConditions.asset->url
+        }`
+  );
+
+  const floatingIcon = await client.fetch(
+    `*[_type == "floatingIcon"][0]{
+          url
+        }`
+  );
+
+
+  const data = { hero, aboutUs, statistics, partner, footer, floatingIcon };
+
+  return {
+    props: {
+      data
+    }
+  };
+
+};

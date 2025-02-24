@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const Hero = () => {
+const Hero = ({ data }) => {
 
     useEffect(() => {
 
@@ -56,8 +56,8 @@ const Hero = () => {
                 </div>
 
                 <div className="hero-content">
-                    <h1 className="wordsUpHero">Music is our meeting place and we have a seat waiting for you.</h1>
-                    <p className="hero-description">We are a community that celebrates music and the stories it inspires.
+                    <h1 className="wordsUpHero">{data.title}</h1>
+                    <p className="hero-description">{data.text}
                     </p>
                 </div>
             </div>
