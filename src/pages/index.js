@@ -233,7 +233,7 @@ export default function Home({ data }) {
         end: "bottom top",
         // markers: true,
         onEnter: () => {
-          console.log("enter")
+          // console.log("enter")
           const btn = document.querySelectorAll(".links-wrapper button")
 
           btn.forEach((item) => {
@@ -273,7 +273,7 @@ export default function Home({ data }) {
         end: "bottom top",
         // markers: true,
         onEnter: () => {
-          console.log("enter")
+          // console.log("enter")
           const btn = document.querySelectorAll(".links-wrapper button")
 
           btn.forEach((item) => {
@@ -355,12 +355,12 @@ export default function Home({ data }) {
     const elemento = document.querySelector(".float-icon-wrapper");
 
     elemento.addEventListener("mouseover", () => {
-      console.log("El mouse está sobre el elemento");
+      // console.log("El mouse está sobre el elemento");
       setShowIcon(true)
     });
 
     elemento.addEventListener("mouseout", () => {
-      console.log("El mouse salió del elemento");
+      // console.log("El mouse salió del elemento");
       setShowIcon(false)
     });
   }, [])
