@@ -171,7 +171,7 @@ const Footer = ({ data }) => {
                                 <a href={data.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
                                 <a href={data.social.tiktok} target="_blank" rel="noopener noreferrer">Tik Tok</a>
                                 <a href={data.social.spotify} target="_blank" rel="noopener noreferrer">Spotify</a>
-                                <a href={`mailto:${data.social.email}`} target="_blank" rel="noopener noreferrer">hello@frequentseat.com</a>
+                                <a href={`mailto:${data.social.email}`} target="_blank" rel="noopener noreferrer">E-mail</a>
 
                             </div>
 
