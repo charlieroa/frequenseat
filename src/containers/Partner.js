@@ -39,7 +39,7 @@ const Partner = ({ data }) => {
                             height={data.firstBenefit.image.asset.height}
                             blurDataURL={data.firstBenefit.image.asset.blur}
                             placeholder="blur" />
-                        <video autoPlay loop muted>
+                        <video autoPlay loop muted playsInline>
                             <source src="/Gradient_1.mp4" type="video/mp4" />
                         </video>
                     </div>
@@ -58,7 +58,7 @@ const Partner = ({ data }) => {
                             height={data.secondBenefit.image.asset.height}
                             blurDataURL={data.secondBenefit.image.asset.blur}
                             placeholder="blur" />
-                        <video autoPlay loop muted>
+                        <video autoPlay loop muted playsInline>
                             <source src="/Gradient_2.mp4" type="video/mp4" />
                         </video>
                     </div>
@@ -78,7 +78,7 @@ const Partner = ({ data }) => {
                             height={data.thirdBenefit.image.asset.height}
                             blurDataURL={data.thirdBenefit.image.asset.blur}
                             placeholder="blur" />
-                        <video autoPlay loop muted>
+                        <video autoPlay loop muted playsInline>
                             <source src="/Gradient_3.mp4" type="video/mp4" />
                         </video>
                     </div>
@@ -105,7 +105,7 @@ const Partner = ({ data }) => {
                                         height={data.firstBenefit.image.asset.height}
                                         blurDataURL={data.firstBenefit.image.asset.blur}
                                         placeholder="blur" />
-                                    <video autoPlay loop muted>
+                                    <video autoPlay loop muted playsInline>
                                         <source src="/Gradient_1.mp4" type="video/mp4" />
                                     </video>
                                 </div>
@@ -125,7 +125,7 @@ const Partner = ({ data }) => {
                             height={data.secondBenefit.image.asset.height}
                             blurDataURL={data.secondBenefit.image.asset.blur}
                             placeholder="blur" />
-                                    <video autoPlay loop muted>
+                                    <video autoPlay loop muted playsInline>
                                         <source src="/Gradient_2.mp4" type="video/mp4" />
                                     </video>
                                 </div>
@@ -146,7 +146,7 @@ const Partner = ({ data }) => {
                             height={data.thirdBenefit.image.asset.height}
                             blurDataURL={data.thirdBenefit.image.asset.blur}
                             placeholder="blur" />
-                                    <video autoPlay loop muted>
+                                    <video autoPlay loop muted playsInline>
                                         <source src="/Gradient_3.mp4" type="video/mp4" />
                                     </video>
                                 </div>

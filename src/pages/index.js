@@ -372,6 +372,7 @@ export default function Home({ data }) {
         <meta name="description" content="Music is our meeting place and we have a seat waiting for you." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        <meta property="og:image" content="/FS_Metaimagen.jpg" />
       </Head>
       <ReactLenis root ref={lenisRef} autoRaf={false}>
         <div ref={rootRef}>
