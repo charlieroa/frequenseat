@@ -3,7 +3,6 @@ export default {
     title: 'Footer',
     type: 'document',
     fields: [
-        
         {
             name: 'text',
             title: 'Text',
@@ -22,6 +21,12 @@ export default {
                 {
                     name: 'instagram',
                     title: 'Instagram',
+                    type: 'url',
+                    validation: Rule => Rule.required()
+                },
+                {
+                    name: 'youtube',
+                    title: 'YouTube',
                     type: 'url',
                     validation: Rule => Rule.required()
                 },
@@ -58,14 +63,14 @@ export default {
             options: {
               accept: ".pdf",
             },
-          },
-          {
+        },
+        {
             name: "termsAndConditions",
             title: "Terms and Conditions",
             type: "file",
             options: {
               accept: ".pdf",
             },
-          },
+        },
     ],
 };

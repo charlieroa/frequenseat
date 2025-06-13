@@ -168,6 +168,7 @@ const Footer = ({ data }) => {
                         <div className="columns-wrapper">
                             <div className="column">
                                 <a href={data.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+                                <a href="https://www.youtube.com/@FrequentSeat" target="_blank" rel="noopener noreferrer">YouTube</a>
                                 <a href={data.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
                                 <a href={data.social.tiktok} target="_blank" rel="noopener noreferrer">Tik Tok</a>
                                 <a href={data.social.spotify} target="_blank" rel="noopener noreferrer">Spotify</a>
