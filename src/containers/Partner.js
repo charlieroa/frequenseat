@@ -43,11 +43,21 @@ const Partner = ({ data }) => {
                             <source src="/Gradient_1.mp4" type="video/mp4" />
                         </video>
                     </div>
+<div className="content gsapSlideInScroll">
+  <p className="title">Frequent Seat's Web Series</p>
+  <p className="description">
+  Coming Soon: 1st Episode will be released in June 2025. Featuring. Cambiar por  Now streaming on YouTube
+    <br /><br />
+    Now streaming on&nbsp;
+    <a href="https://youtu.be/rw4i32HPYkw?si=h0Z2c1hw0wFY5yyH" target="_blank" rel="noopener noreferrer" style={{ color: "#FF0000", fontWeight: "bold", textDecoration: "none" }}>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" style={{ verticalAlign: 'middle', marginRight: '5px' }}>
+        <path fill="#FF0000" d="M19.6 3.3H4.4C3.1 3.3 2 4.4 2 5.7v12.6c0 1.3 1.1 2.4 2.4 2.4h15.2c1.3 0 2.4-1.1 2.4-2.4V5.7c0-1.3-1.1-2.4-2.4-2.4zm-8.6 12.4V8.3l6.2 3.7-6.2 3.7z"/>
+      </svg>
+      YouTube
+    </a>
+  </p>
+</div>
 
-                    <div className="content gsapSlideInScroll">
-                        <p className="title">{data.firstBenefit.title}</p>
-                        <p className="description">{data.firstBenefit.about}</p>
-                    </div>
                 </div>
 
                 <div className="partner-item">
