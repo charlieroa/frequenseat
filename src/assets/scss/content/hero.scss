@@ -106,3 +106,57 @@
         }
     }
 }
+
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-container {
+    width: 100%;
+    height: 100%;
+}
+
+.slick-slider,
+.slick-list,
+.slick-track {
+    height: 100%;
+}
+
+.slick-slide > div {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+/* === AQUÍ ESTÁ EL CAMBIO === */
+.hero-content {
+    text-align: left;
+    max-width: 800px;
+    /* Reducimos el padding inferior para que esté más pegado al piso */
+    padding: 0 0 30px 60px;
+    z-index: 2;
+}
+
+
+
+/* Estilos para los puntos de navegación */
+.slick-dots {
+    bottom: 25px !important;
+}
+
+.slick-dots li button:before {
+    content: '' !important;
+}
+
+.slick-dots li.slick-active div {
+    background-color: black !important; /* Color activo */
+}
+
+    .hero-wrapper .hero-container .hero-content {
+        gap: 2.5vw;
+        padding: 14.083333vw 5.9027777778vw!important;
+    }

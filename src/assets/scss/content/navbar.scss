@@ -47,7 +47,7 @@
 
         button {
             color: #BEB4AB;
-            font-size: 12px;
+            font-size: 18px;
             font-style: normal;
             font-weight: 800;
             line-height: normal;
@@ -58,7 +58,7 @@
             }
         
             @media #{$lg-layout} {
-                font-size: vw(12px, $base-lg-vw);
+                font-size: vw(18px, $base-lg-vw);
             }
         }
     }
