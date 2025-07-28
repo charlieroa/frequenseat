@@ -211,7 +211,7 @@ export default function WebSeriesPage() {
           )}
         </div>
 
-        {/* --- SECCIÓN "RELATED VIDEOS" ACTUALIZADA --- */}
+        {/* --- SECCIÓN "RELATED VIDEOS" --- */}
         <h3 style={{ marginTop: "3rem", fontWeight: "bold" }}>Related videos</h3>
         <div style={{ marginTop: "1.5rem" }}>
             <a 
@@ -333,16 +333,17 @@ const modalStyle = {
     boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)'
 };
 
+// --- ESTILO ACTUALIZADO ---
 const socialButtonStyle = {
     display: 'block',
     padding: '0.75rem 1rem',
     borderRadius: '8px',
-    backgroundColor: '#0070f3',
-    color: 'white',
+    backgroundColor: 'black', // Fondo negro
+    color: 'white',          // Letra blanca
     textDecoration: 'none',
     fontWeight: 'bold',
-    transition: 'background-color 0.2s',
+    transition: 'opacity 0.2s',
     border: 'none',
     width: '100%',
     cursor: 'pointer'
-};
+};```
