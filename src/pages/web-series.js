@@ -78,7 +78,7 @@ export default function WebSeriesPage() {
 
         <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "2rem" }}>
           <iframe
-            src="https://www.youtube.com/embed/nA0KvWrTj4o"
+            src="https://www.youtube.com/embed/flhwvqTXfk4"
             title="Main Episode Video"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
