@@ -346,4 +346,4 @@ const socialButtonStyle = {
     border: 'none',
     width: '100%',
     cursor: 'pointer'
-};```
+};
