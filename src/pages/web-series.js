@@ -169,15 +169,8 @@ export default function WebSeriesPage() {
 
         <hr style={{ margin: "2rem 0" }} />
 
-        {/* --- Sección de Compartir --- */}
-        <div
-          style={{
-            backgroundColor: "#f9f9f9",
-            padding: "1rem 1.5rem",
-            borderRadius: "8px",
-            marginBottom: "1rem",
-          }}
-        >
+        {/* --- Sección de Compartir (CAMBIO APLICADO) --- */}
+        <div style={{ marginBottom: "1rem" }}>
           <p style={{ margin: 0, fontWeight: "bold" }}>
             Share:
             <button onClick={handleCopyLink} style={buttonLinkStyle}>
@@ -190,19 +183,19 @@ export default function WebSeriesPage() {
           </p>
         </div>
         
-        {/* --- Acordeón de Créditos (CAMBIO APLICADO) --- */}
+        {/* --- Acordeón de Créditos --- */}
         <div style={{ marginBottom: "2rem" }}>
           <div
             onClick={() => setIsCreditsOpen(!isCreditsOpen)}
-            style={{ padding: "1rem 1.5rem", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", marginLeft: "-1.5rem" }}
+            style={{ padding: "1rem 0", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
           >
             <h4 style={{ margin: 0 }}>CREDITS & LICENSES</h4>
             <span style={{ transform: isCreditsOpen ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}>▶</span>
           </div>
 
           {isCreditsOpen && (
-            <div style={{ padding: "0 1.5rem 1.5rem" }}>
-              <ul>
+            <div style={{ padding: "0 0 1.5rem" }}>
+              <ul style={{ paddingLeft: '20px' }}>
                 {currentEpisode.credits.map((item, i) => (
                   <li key={i}>{item}</li>
                 ))}
@@ -241,7 +234,7 @@ export default function WebSeriesPage() {
         </div>
 
 
-        {/* --- Sección de Shorts (CAMBIO APLICADO) --- */}
+        {/* --- Sección de Shorts --- */}
         <h3 style={{ marginTop: "3rem", fontWeight: "bold" }}>Shorts</h3>
         <div style={{
             display: "grid",
