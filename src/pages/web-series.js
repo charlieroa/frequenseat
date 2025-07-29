@@ -123,11 +123,11 @@ export default function WebSeriesPage() {
                     <a href={pageUrl ? socialLinks.twitter : "#"} target="_blank" rel="noopener noreferrer" style={socialButtonStyle}>Twitter (X)</a>
                     <a href={pageUrl ? socialLinks.whatsapp : "#"} data-action="share/whatsapp/share" target="_blank" rel="noopener noreferrer" style={socialButtonStyle}>WhatsApp</a>
                 </div>
-                <button 
+                <button
                     onClick={() => {
                         handleCopyLink();
                         alert('Enlace copiado al portapapeles!');
-                    }} 
+                    }}
                     style={{...socialButtonStyle, marginTop: '1.5rem', backgroundColor: '#e0e0e0', color: '#333'}}
                 >
                     Copiar Enlace
@@ -190,11 +190,11 @@ export default function WebSeriesPage() {
           </p>
         </div>
         
-        {/* --- Acordeón de Créditos --- */}
-        <div style={{ backgroundColor: "#f9f9f9", borderRadius: "8px", marginBottom: "2rem", overflow: "hidden" }}>
+        {/* --- Acordeón de Créditos (CAMBIO APLICADO) --- */}
+        <div style={{ marginBottom: "2rem" }}>
           <div
             onClick={() => setIsCreditsOpen(!isCreditsOpen)}
-            style={{ padding: "1rem 1.5rem", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+            style={{ padding: "1rem 1.5rem", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", marginLeft: "-1.5rem" }}
           >
             <h4 style={{ margin: 0 }}>CREDITS & LICENSES</h4>
             <span style={{ transform: isCreditsOpen ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}>▶</span>
@@ -214,9 +214,9 @@ export default function WebSeriesPage() {
         {/* --- SECCIÓN "RELATED VIDEOS" --- */}
         <h3 style={{ marginTop: "3rem", fontWeight: "bold" }}>Related videos</h3>
         <div style={{ marginTop: "1.5rem" }}>
-            <a 
-                href={relatedVideoData.youtubeUrl} 
-                target="_blank" 
+            <a
+                href={relatedVideoData.youtubeUrl}
+                target="_blank"
                 rel="noopener noreferrer"
                 style={{ textDecoration: 'none', color: 'inherit' }}
             >
@@ -241,7 +241,7 @@ export default function WebSeriesPage() {
         </div>
 
 
-        {/* --- Sección de Shorts --- */}
+        {/* --- Sección de Shorts (CAMBIO APLICADO) --- */}
         <h3 style={{ marginTop: "3rem", fontWeight: "bold" }}>Shorts</h3>
         <div style={{
             display: "grid",
@@ -250,47 +250,55 @@ export default function WebSeriesPage() {
             marginTop: "1.5rem"
         }}>
             {shortsData.map((short) => (
-                <div key={short.videoId} style={{ cursor: "pointer" }}>
-                    <div style={{
-                        position: "relative",
-                        paddingBottom: "177.77%",
-                        height: 0,
-                        borderRadius: "12px",
-                        overflow: "hidden",
-                        backgroundColor: "#000"
-                    }}>
-                        <img
-                            src={`https://i.ytimg.com/vi/${short.videoId}/hq720.jpg`}
-                            alt={short.title}
-                            style={{
-                                position: "absolute",
-                                top: 0,
-                                left: 0,
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "cover",
-                                transition: "transform 0.3s ease"
-                            }}
-                             onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
-                             onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
-                        />
-                    </div>
-                    <div style={{ padding: "0.5rem 0" }}>
-                        <p style={{ fontSize: "0.9rem", fontWeight: "bold", margin: 0,
-                            display: '-webkit-box',
-                            WebkitLineClamp: 3,
-                            WebkitBoxOrient: 'vertical',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            minHeight: '2.7em' 
+                <a
+                    key={short.videoId}
+                    href={`https://www.youtube.com/shorts/${short.videoId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                    <div style={{ cursor: "pointer" }}>
+                        <div style={{
+                            position: "relative",
+                            paddingBottom: "177.77%",
+                            height: 0,
+                            borderRadius: "12px",
+                            overflow: "hidden",
+                            backgroundColor: "#000"
                         }}>
-                            {short.title}
-                        </p>
-                        <p style={{ fontSize: "0.8rem", color: "#555", margin: "0.25rem 0 0" }}>
-                            {short.views}
-                        </p>
+                            <img
+                                src={`https://i.ytimg.com/vi/${short.videoId}/hq720.jpg`}
+                                alt={short.title}
+                                style={{
+                                    position: "absolute",
+                                    top: 0,
+                                    left: 0,
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                    transition: "transform 0.3s ease"
+                                }}
+                                 onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+                                 onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                            />
+                        </div>
+                        <div style={{ padding: "0.5rem 0" }}>
+                            <p style={{ fontSize: "0.9rem", fontWeight: "bold", margin: 0,
+                                display: '-webkit-box',
+                                WebkitLineClamp: 3,
+                                WebkitBoxOrient: 'vertical',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                minHeight: '2.7em'
+                            }}>
+                                {short.title}
+                            </p>
+                            <p style={{ fontSize: "0.8rem", color: "#555", margin: "0.25rem 0 0" }}>
+                                {short.views}
+                            </p>
+                        </div>
                     </div>
-                </div>
+                </a>
             ))}
         </div>
       </main>
