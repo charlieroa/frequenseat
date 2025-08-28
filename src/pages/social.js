@@ -253,7 +253,7 @@ export default function Social() {
         }
         .welcome {
           border: 1px solid rgba(0,0,0,.06);
-          background: rgba(255,255,255,.75);
+          background: transparent;   /* 👈 Ajuste: fondo eliminado */
           border-radius: 16px;
           padding: 26px 22px;
           margin: 44px 0 36px;
