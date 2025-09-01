@@ -66,12 +66,16 @@ function ShortCard({ src, title, href }) {
 }
 
 /* ========= Tarjeta de INFO ========= */
-function InfoCard({ title, description }) {
+function InfoCard({ title, description, logoSrc, logoAlt }) {
   return (
     <div className="card info-card">
       <div className="info">
         <div className="info-inner">
-          <h3 className="info-title">{title}</h3>
+          {logoSrc ? (
+            <img src={logoSrc} alt={logoAlt || title} className="info-logo" />
+          ) : (
+            <h3 className="info-title">{title}</h3>
+          )}
           <p className="info-desc">{description}</p>
         </div>
       </div>
@@ -103,6 +107,12 @@ function InfoCard({ title, description }) {
           font-weight: 900;
           letter-spacing: .3px;
         }
+        .info-logo {
+          display: block;
+          height: 28px;        /* Altura del logo dentro de la tarjeta info */
+          margin: 0 0 10px 0;
+          object-fit: contain;
+        }
         .info-desc {
           margin: 0;
           font-size: .94rem;
@@ -119,7 +129,7 @@ function InfoCard({ title, description }) {
 }
 
 /* ========= Fila tipo Netflix ========= */
-function Row({ sectionTitle, sectionDescription, items }) {
+function Row({ sectionTitle, sectionDescription, items, logoSrc, logoAlt }) {
   const railRef = useRef(null);
 
   const scrollByCards = (dir) => {
@@ -133,14 +143,23 @@ function Row({ sectionTitle, sectionDescription, items }) {
   return (
     <section className="row">
       <header className="row-head">
-        <h2>{sectionTitle}</h2>
+        {logoSrc ? (
+          <img src={logoSrc} alt={logoAlt || sectionTitle} className="row-logo" />
+        ) : (
+          <h2>{sectionTitle}</h2>
+        )}
       </header>
 
       <div className="rail-wrap">
         <button className="nav left" aria-label="prev" onClick={() => scrollByCards(-1)}>‹</button>
 
         <div className="rail" ref={railRef}>
-          <InfoCard title={sectionTitle} description={sectionDescription} />
+          <InfoCard
+            title={sectionTitle}
+            description={sectionDescription}
+            logoSrc={logoSrc}
+            logoAlt={logoAlt || sectionTitle}
+          />
           {items.map((v, i) => (
             <ShortCard key={i} {...v} />
           ))}
@@ -155,6 +174,12 @@ function Row({ sectionTitle, sectionDescription, items }) {
         .row { margin-bottom: 54px; }
         .row-head { padding-inline: 6px; }
         .row-head h2 { margin: 0 0 14px; font-size: 1.28rem; letter-spacing: .2px; }
+        .row-logo {
+          display: block;
+          height: 50px;      /* Altura del logo en el encabezado */
+          margin: 0 0 14px 0;
+          object-fit: contain;
+        }
         .rail-wrap { position: relative; }
         .rail {
           --gap: 22px;
@@ -235,9 +260,23 @@ export default function Social() {
           <p>{copy.social}</p>
         </section>
 
-        <Row sectionTitle="Frequent Questions" sectionDescription={copy.fq} items={frequentQuestionsLocal} />
+        {/* Row con logo de Frequent Questions */}
+        <Row
+          sectionTitle="Frequent Questions"
+          sectionDescription={copy.fq}
+          items={frequentQuestionsLocal}
+          logoSrc="/assets/img/quetions.png"
+          logoAlt="Frequent Questions"
+        />
 
-        <Row sectionTitle="Emerging Seat" sectionDescription={copy.emerging} items={emergingSeatLocal} />
+        {/* Row con logo de Emerging Seat */}
+        <Row
+          sectionTitle="Emerging Seat"
+          sectionDescription={copy.emerging}
+          items={emergingSeatLocal}
+          logoSrc="/assets/img/Emergin.png"
+          logoAlt="Emerging Seat"
+        />
       </main>
 
       <style jsx>{`

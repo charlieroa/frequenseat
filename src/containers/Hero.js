@@ -103,7 +103,7 @@ const Hero = ({ data }) => {
             <div className="video-box">
               <iframe
                 className="video-iframe"
-                src="https://www.youtube.com/embed/rw4i32HPYkw"
+                src="https://www.youtube.com/embed/nA0KvWrTj4o"
                 title="YouTube video player"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
@@ -149,7 +149,7 @@ const Hero = ({ data }) => {
           box-sizing: border-box;
           display: flex;
           align-items: center;
-          justify-content: center;
+          justifyContent: center;
         }
         .video-box {
           width: 100%;

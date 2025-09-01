@@ -3,7 +3,6 @@ import Navbar from "@/containers/Navbar";
 import Head from "next/head";
 
 // --- DATOS ACTUALIZADOS ---
-// Se define la información del episodio principal directamente
 const currentEpisode = {
   description: `An intimate conversation between Colombian musician & composer Junior Zamora and Arturo Nuñez, co-founder of Dennis Hiffman.
 
@@ -25,52 +24,14 @@ const relatedVideoData = {
 
 // Datos para la sección de Shorts
 const shortsData = [
-  {
-    videoId: "Uibr5JdyUdQ",
-    title:
-      "Junior Zamora & Arturo Nuñez Curated a Playlist About How Deep Gospel Influenced Music..",
-    views: "2.1K vistas",
-  },
-  {
-    videoId: "mV3ad6sNI0c",
-    title:
-      "Arturo Nuñez on why Gospel Deserves Its Own Day at Dante’s HiFi+ #shorts",
-    views: "3.5K vistas",
-  },
-  {
-    videoId: "rNw_UbAA5Fw",
-    title:
-      "Arturo Nuñez Explains The Hidden Japanese Tradition Behind Dante’s HiFi+",
-    views: "1.8K vistas",
-  },
-  {
-    videoId: "xEUTzrFUQ_4",
-    title:
-      "Junior Zamora’s mom wanted him in the military—not music. But he had a calling he couldn’t ignore.",
-    views: "5.2K vistas",
-  },
-  {
-    videoId: "1z6Zc1d8sqQ",
-    title: "Junior Zamora - Vallado 3 (Acoustic Version)",
-    views: "10K vistas",
-  },
-  {
-    videoId: "QKuRh3695Po",
-    title:
-      "Frequent Seat | S1E1 Arturo Nuñez feat. Junior Zamora (Teaser)",
-    views: "8.7K vistas",
-  },
-  {
-    videoId: "Ng5IBBV3n3U",
-    title:
-      "Arturo Nuñez shares Quincy Jones’ life advice. A short masterclass in purpose+storytelling. #Shorts",
-    views: "4.1K vistas",
-  },
-  {
-    videoId: "8Ha5LSJW5s8",
-    title: "What's your Frequent Seat",
-    views: "1.4K vistas",
-  },
+  { videoId: "Uibr5JdyUdQ", title: "Junior Zamora & Arturo Nuñez Curated a Playlist About How Deep Gospel Influenced Music..", views: "2.1K vistas" },
+  { videoId: "mV3ad6sNI0c", title: "Arturo Nuñez on why Gospel Deserves Its Own Day at Dante’s HiFi+ #shorts", views: "3.5K vistas" },
+  { videoId: "rNw_UbAA5Fw", title: "Arturo Nuñez Explains The Hidden Japanese Tradition Behind Dante’s HiFi+", views: "1.8K vistas" },
+  { videoId: "xEUTzrFUQ_4", title: "Junior Zamora’s mom wanted him in the military—not music. But he had a calling he couldn’t ignore.", views: "5.2K vistas" },
+  { videoId: "1z6Zc1d8sqQ", title: "Junior Zamora - Vallado 3 (Acoustic Version)", views: "10K vistas" },
+  { videoId: "QKuRh3695Po", title: "Frequent Seat | S1E1 Arturo Nuñez feat. Junior Zamora (Teaser)", views: "8.7K vistas" },
+  { videoId: "Ng5IBBV3n3U", title: "Arturo Nuñez shares Quincy Jones’ life advice. A short masterclass in purpose+storytelling. #Shorts", views: "4.1K vistas" },
+  { videoId: "8Ha5LSJW5s8", title: "What's your Frequent Seat", views: "1.4K vistas" },
 ];
 
 export default function WebSeriesPage() {
@@ -99,13 +60,9 @@ export default function WebSeriesPage() {
       });
   };
 
-  const handleShare = () => {
-    setIsSocialShareOpen(true);
-  };
+  const handleShare = () => setIsSocialShareOpen(true);
 
-  const shareText = encodeURIComponent(
-    "Mira este episodio de la serie web: From Harlem to Vallado."
-  );
+  const shareText = encodeURIComponent("Mira este episodio de la serie web: From Harlem to Vallado.");
   const shareUrlEncoded = encodeURIComponent(pageUrl);
 
   const socialLinks = {
@@ -126,57 +83,16 @@ export default function WebSeriesPage() {
       {/* --- MODAL PARA COMPARTIR EN REDES --- */}
       {isSocialShareOpen && (
         <div style={overlayStyle} onClick={() => setIsSocialShareOpen(false)}>
-          <div
-            style={modalStyle}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 style={{ marginTop: 0, marginBottom: "1.5rem" }}>
-              Compartir en
-            </h3>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "1rem",
-              }}
-            >
-              <a
-                href={pageUrl ? socialLinks.facebook : "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={socialButtonStyle}
-              >
-                Facebook
-              </a>
-              <a
-                href={pageUrl ? socialLinks.twitter : "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={socialButtonStyle}
-              >
-                Twitter (X)
-              </a>
-              <a
-                href={pageUrl ? socialLinks.whatsapp : "#"}
-                data-action="share/whatsapp/share"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={socialButtonStyle}
-              >
-                WhatsApp
-              </a>
+          <div style={modalStyle} onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ marginTop: 0, marginBottom: "1.5rem" }}>Compartir en</h3>
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <a href={pageUrl ? socialLinks.facebook : "#"} target="_blank" rel="noopener noreferrer" style={socialButtonStyle}>Facebook</a>
+              <a href={pageUrl ? socialLinks.twitter : "#"} target="_blank" rel="noopener noreferrer" style={socialButtonStyle}>Twitter (X)</a>
+              <a href={pageUrl ? socialLinks.whatsapp : "#"} data-action="share/whatsapp/share" target="_blank" rel="noopener noreferrer" style={socialButtonStyle}>WhatsApp</a>
             </div>
             <button
-              onClick={() => {
-                handleCopyLink();
-                alert("Enlace copiado al portapapeles!");
-              }}
-              style={{
-                ...socialButtonStyle,
-                marginTop: "1.5rem",
-                backgroundColor: "#e0e0e0",
-                color: "#333",
-              }}
+              onClick={() => { handleCopyLink(); alert("Enlace copiado al portapapeles!"); }}
+              style={{ ...socialButtonStyle, marginTop: "1.5rem", backgroundColor: "#e0e0e0", color: "#333" }}
             >
               Copiar Enlace
             </button>
@@ -184,98 +100,89 @@ export default function WebSeriesPage() {
         </div>
       )}
 
-      <main
-        style={{ padding: "2rem", maxWidth: "960px", margin: "auto" }}
-      >
-        <h1
+      <main style={{ padding: "2rem", maxWidth: "960px", margin: "auto" }}>
+        {/* ======= ENCABEZADO IZQUIERDA ======= */}
+        <header
           style={{
-            fontSize: "2rem",
-            fontWeight: "bold",
-            marginBottom: "1.5rem",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",   // ← alineado a la izquierda
+            textAlign: "left",          // ← texto a la izquierda
+            gap: "0.5rem",
             marginTop: "3.5rem",
+            marginBottom: "1.5rem",
           }}
         >
-          S1 - E1 From Harlem to Vallado
-        </h1>
+          {/* Logo desde /public/assets/img/webseries.png */}
+          <img
+            src="/assets/img/webseries.png"
+            alt="Frequent Seat - Web Series"
+            style={{ width: "220px", maxWidth: "60vw", height: "auto" }}
+          />
 
-        {/* PRIMER VIDEO (ACTUALIZADO) */}
-        <div
-          style={{
-            position: "relative",
-            paddingBottom: "56.25%",
-            height: 0,
-            marginBottom: "2rem",
-          }}
-        >
+          {/* Eyebrow / línea superior */}
+          
+
+          {/* Título principal */}
+          <h1
+            style={{
+              fontSize: "2rem",
+              fontWeight: "bold",
+              margin: "0.25rem 0 0",
+            }}
+          >
+            S1 - E1 From Harlem to Vallado
+          </h1>
+
+          {/* Subtítulo */}
+          <div
+            style={{
+              fontSize: "1.125rem",
+              color: "#444",
+              marginTop: "0.15rem",
+              fontWeight: 600,
+            }}
+          >
+            Teaser
+          </div>
+        </header>
+
+        {/* PRIMER VIDEO (Teaser) */}
+        <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "2rem" }}>
           <iframe
             src="https://www.youtube.com/embed/nA0KvWrTj4o"
             title="Main Episode Video"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              border: 0,
-              borderRadius: "10px",
-            }}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0, borderRadius: "10px" }}
           ></iframe>
         </div>
 
-        <p
-          style={{
-            lineHeight: "1.6",
-            marginTop: "1.5rem",
-            whiteSpace: "pre-line",
-          }}
-        >
+        <p style={{ lineHeight: "1.6", marginTop: "1.5rem", whiteSpace: "pre-line" }}>
           {currentEpisode.description}
         </p>
 
-        <h3 style={{ marginTop: "2rem", fontWeight: "bold" }}>
-          Behind The Scenes
-        </h3>
-
-        <div
-          style={{
-            position: "relative",
-            paddingBottom: "56.25%",
-            height: 0,
-            marginTop: "1rem",
-          }}
-        >
+        {/* SEGUNDO VIDEO */}
+        <h3 style={{ marginTop: "2rem", fontWeight: "bold" }}>Full Episode</h3>
+        <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginTop: "1rem" }}>
           <iframe
             src="https://www.youtube.com/embed/rw4i32HPYkw"
             title="Secondary Video"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              border: 0,
-              borderRadius: "10px",
-            }}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0, borderRadius: "10px" }}
           ></iframe>
         </div>
 
         <hr style={{ margin: "2rem 0" }} />
 
-        {/* --- Sección de Compartir (CAMBIO APLICADO) --- */}
+        {/* --- Sección de Compartir --- */}
         <div style={{ marginBottom: "1rem" }}>
           <p style={{ margin: 0, fontWeight: "bold" }}>
             Share:
-            <button onClick={handleCopyLink} style={buttonLinkStyle}>
-              {copyStatus}
-            </button>
+            <button onClick={handleCopyLink} style={buttonLinkStyle}>{copyStatus}</button>
             -
-            <button onClick={handleShare} style={buttonLinkStyle}>
-              Social
-            </button>
+            <button onClick={handleShare} style={buttonLinkStyle}>Social</button>
           </p>
         </div>
 
@@ -283,47 +190,25 @@ export default function WebSeriesPage() {
         <div style={{ marginBottom: "2rem" }}>
           <div
             onClick={() => setIsCreditsOpen(!isCreditsOpen)}
-            style={{
-              padding: "1rem 0",
-              cursor: "pointer",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
+            style={{ padding: "1rem 0", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
           >
             <h4 style={{ margin: 0 }}>CREDITS & LICENSES</h4>
-            <span
-              style={{
-                transform: isCreditsOpen ? "rotate(90deg)" : "rotate(0deg)",
-                transition: "transform 0.2s",
-              }}
-            >
-              ▶
-            </span>
+            <span style={{ transform: isCreditsOpen ? "rotate(90deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▶</span>
           </div>
 
           {isCreditsOpen && (
             <div style={{ padding: "0 0 1.5rem" }}>
               <ul style={{ paddingLeft: "20px" }}>
-                {currentEpisode.credits.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
+                {currentEpisode.credits.map((item, i) => (<li key={i}>{item}</li>))}
               </ul>
             </div>
           )}
         </div>
 
         {/* --- SECCIÓN "RELATED VIDEOS" --- */}
-        <h3 style={{ marginTop: "3rem", fontWeight: "bold" }}>
-          Related videos
-        </h3>
+        <h3 style={{ marginTop: "3rem", fontWeight: "bold" }}>Related videos</h3>
         <div style={{ marginTop: "1.5rem" }}>
-          <a
-            href={relatedVideoData.youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ textDecoration: "none", color: "inherit" }}
-          >
+          <a href={relatedVideoData.youtubeUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit" }}>
             <div
               style={{
                 cursor: "pointer",
@@ -333,28 +218,12 @@ export default function WebSeriesPage() {
                 transition: "transform 0.2s ease",
                 maxWidth: "350px",
               }}
-              onMouseOver={(e) =>
-                (e.currentTarget.style.transform = "scale(1.03)")
-              }
-              onMouseOut={(e) =>
-                (e.currentTarget.style.transform = "scale(1)")
-              }
+              onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
+              onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
             >
-              <img
-                src={relatedVideoData.thumbnail}
-                alt={relatedVideoData.title}
-                style={{ width: "100%", display: "block" }}
-              />
+              <img src={relatedVideoData.thumbnail} alt={relatedVideoData.title} style={{ width: "100%", display: "block" }} />
               <div style={{ padding: "1rem" }}>
-                <p
-                  style={{
-                    fontSize: "1rem",
-                    fontWeight: "bold",
-                    margin: 0,
-                  }}
-                >
-                  {relatedVideoData.title}
-                </p>
+                <p style={{ fontSize: "1rem", fontWeight: "bold", margin: 0 }}>{relatedVideoData.title}</p>
               </div>
             </div>
           </a>
@@ -371,42 +240,15 @@ export default function WebSeriesPage() {
           }}
         >
           {shortsData.map((short) => (
-            <a
-              key={short.videoId}
-              href={`https://www.youtube.com/shorts/${short.videoId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ textDecoration: "none", color: "inherit" }}
-            >
+            <a key={short.videoId} href={`https://www.youtube.com/shorts/${short.videoId}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit" }}>
               <div style={{ cursor: "pointer" }}>
-                <div
-                  style={{
-                    position: "relative",
-                    paddingBottom: "177.77%",
-                    height: 0,
-                    borderRadius: "12px",
-                    overflow: "hidden",
-                    backgroundColor: "#000",
-                  }}
-                >
+                <div style={{ position: "relative", paddingBottom: "177.77%", height: 0, borderRadius: "12px", overflow: "hidden", backgroundColor: "#000" }}>
                   <img
                     src={`https://i.ytimg.com/vi/${short.videoId}/hq720.jpg`}
                     alt={short.title}
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      transition: "transform 0.3s ease",
-                    }}
-                    onMouseOver={(e) =>
-                      (e.currentTarget.style.transform = "scale(1.05)")
-                    }
-                    onMouseOut={(e) =>
-                      (e.currentTarget.style.transform = "scale(1)")
-                    }
+                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s ease" }}
+                    onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
+                    onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
                   />
                 </div>
                 <div style={{ padding: "0.5rem 0" }}>
@@ -425,15 +267,7 @@ export default function WebSeriesPage() {
                   >
                     {short.title}
                   </p>
-                  <p
-                    style={{
-                      fontSize: "0.8rem",
-                      color: "#555",
-                      margin: "0.25rem 0 0",
-                    }}
-                  >
-                    {short.views}
-                  </p>
+                  <p style={{ fontSize: "0.8rem", color: "#555", margin: "0.25rem 0 0" }}>{short.views}</p>
                 </div>
               </div>
             </a>
@@ -484,8 +318,8 @@ const socialButtonStyle = {
   display: "block",
   padding: "0.75rem 1rem",
   borderRadius: "8px",
-  backgroundColor: "black", // Fondo negro
-  color: "white", // Letra blanca
+  backgroundColor: "black",
+  color: "white",
   textDecoration: "none",
   fontWeight: "bold",
   transition: "opacity 0.2s",
