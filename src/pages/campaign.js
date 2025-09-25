@@ -4,7 +4,7 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 
-// Logo FS para el navbar (déjalo igual)
+// Logo FS: dejar así (usa _next/static/media/...)
 import fsLogo from "@/assets/img/navbar/frequent-logo.svg";
 
 export default function Campaign() {
@@ -19,6 +19,9 @@ export default function Campaign() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Ruta del logo de Rutina en /public (ajusta extensión si difiere)
+  const RUTINA_PUBLIC_SRC = "/assets/img/rutinacoffee.avif";
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -83,7 +86,10 @@ export default function Campaign() {
         });
         setSubmitted(true);
       } else {
-        setErrorMsg(data?.message || "We couldn't submit your form at the moment. Please try again.");
+        setErrorMsg(
+          data?.message ||
+            "We couldn't submit your form at the moment. Please try again."
+        );
       }
     } catch {
       setErrorMsg("Network error. Please try again.");
@@ -118,15 +124,28 @@ export default function Campaign() {
         {/* IZQUIERDA: texto centrado */}
         <section className="left">
           <div className="left-inner">
-            {/* SOLO NOMBRES EN NEGRITA (sin logos) */}
-            <p className="partners">
-              <b>Frequent Seat</b> × <b>Rutina Coffee</b>
-            </p>
+            {/* LOGOS ARRIBA */}
+            <div className="brand">
+              <div className="logos">
+                <div className="logo">
+                  <Image src={fsLogo} alt="Frequent Seat" />
+                </div>
+                <span className="x" aria-hidden>×</span>
+                <div className="logo">
+                  {/* Logo Rutina desde /public, ancho fijo de 81px */}
+                  <Image
+                    src={RUTINA_PUBLIC_SRC}
+                    alt="Rutina Coffee"
+                    width={81}
+                    height={36}
+                    className="logoImg"
+                  />
+                </div>
+              </div>
+            </div>
 
-            {/* Highlights opcionalmente puedes ocultarlos si prefieren menos ruido */}
-            <p className="highlights">
-              Conversation panels & live sessions · Pop-ups and exclusive tastings · Member-only drops & invites
-            </p>
+            {/* HIGHLIGHTS SIN BULLETS (debajo de los logos) */}
+          
 
             <h1 className="title">Be part of the story.</h1>
 
@@ -147,7 +166,12 @@ export default function Campaign() {
                 <p className="req">Required Information</p>
 
                 <form onSubmit={handleSubmit} noValidate>
-                  <input type="hidden" name="access_key" value="1b334261-cd10-4e37-b63c-7cc7cee5e328" readOnly />
+                  <input
+                    type="hidden"
+                    name="access_key"
+                    value="1b334261-cd10-4e37-b63c-7cc7cee5e328"
+                    readOnly
+                  />
 
                   {/* Name */}
                   <label className="label" htmlFor="name">Name</label>
@@ -224,7 +248,7 @@ export default function Campaign() {
 
                   {errorMsg && <p className="err overall">{errorMsg}</p>}
 
-                  <button className="submit" type="submit" disabled={loading} aria-label="Submit form">
+                  <button className="submit" type="submit" disabled={loading}>
                     {loading ? "Sending..." : "Submit"}
                   </button>
 
@@ -232,8 +256,8 @@ export default function Campaign() {
                     <p>
                       By submitting this form, you consent to the collection and use of your information by
                       Frequent Seat and Rutina Coffee for the purposes described above. You may unsubscribe at any time
-                      from either brand’s communications. Your data will not be sold. Complimentary items are provided
-                      free of charge and without obligation.
+                      from either brand’s communications. Your data will not be sold.
+                      Complimentary items are provided free of charge and without obligation.
                     </p>
                     <p className="policies">
                       See our{" "}
@@ -317,18 +341,17 @@ export default function Campaign() {
           text-align: left;
         }
 
-        /* NUEVO: solo texto con nombres */
-        .partners {
-          display: inline-block;
-          font-size: 16px;
+        .brand { display: flex; align-items: center; margin-bottom: 10px; }
+        .logos {
+          display: inline-flex; align-items: center; gap: 12px;
           background: rgba(255,255,255,0.6);
-          padding: 8px 12px;
-          border-radius: 999px;
+          padding: 8px 12px; border-radius: 999px;
           backdrop-filter: blur(6px);
-          margin-bottom: 10px;
         }
+        .x { font-weight: 700; opacity: 0.7; }
+        .logoImg { display: block; height: auto; width: auto; }
 
-        /* Highlights (si quieren ocultarlos, pon display:none) */
+        /* NUEVO: highlights como texto (sin bullets) */
         .highlights {
           margin: 10px 0 8px;
           font-size: 14px;
@@ -389,9 +412,10 @@ export default function Campaign() {
 
         @media (max-width: 1024px) {
           .page { grid-template-columns: 1fr; }
-          /* TEXTO (left) PRIMERO EN MOBILE */
-          .left { order: -1; min-height: 50vh; padding: 28px 20px 40px; }
+          /* AHORA EL TEXTO (left) VA PRIMERO EN MOBILE */
+          .left { order: -1; min-height: 50vh; }
           .left-inner { max-width: 92%; }
+          /* .right queda sin order para que vaya después */
         }
       `}</style>
     </>
