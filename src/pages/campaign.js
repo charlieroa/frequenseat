@@ -20,7 +20,7 @@ export default function Campaign() {
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Ruta del logo de Rutina en /public (ajusta extensión si no es .avif)
+  // Ruta del logo de Rutina en /public (ajusta extensión si difiere)
   const RUTINA_PUBLIC_SRC = "/assets/img/rutinacoffee.avif";
 
   const onChange = (e) => {
@@ -91,7 +91,7 @@ export default function Campaign() {
             "We couldn't submit your form at the moment. Please try again."
         );
       }
-    } catch (err) {
+    } catch {
       setErrorMsg("Network error. Please try again.");
     } finally {
       setLoading(false);
@@ -132,11 +132,11 @@ export default function Campaign() {
                 </div>
                 <span className="x" aria-hidden>×</span>
                 <div className="logo">
-                  {/* Logo Rutina desde /public */}
+                  {/* Logo Rutina desde /public, ancho fijo de 81px */}
                   <Image
                     src={RUTINA_PUBLIC_SRC}
                     alt="Rutina Coffee"
-                    width={124}
+                    width={81}
                     height={36}
                     className="logoImg"
                   />
