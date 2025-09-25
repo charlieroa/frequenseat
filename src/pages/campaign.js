@@ -4,7 +4,7 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 
-// Usa tu logo existente
+// Logo FS: dejar así (usa _next/static/media/...)
 import fsLogo from "@/assets/img/navbar/frequent-logo.svg";
 
 export default function Campaign() {
@@ -19,6 +19,9 @@ export default function Campaign() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Ruta del logo de Rutina en /public (ajusta extensión si no es .avif)
+  const RUTINA_PUBLIC_SRC = "/assets/img/rutinacoffee.avif";
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -54,37 +57,25 @@ export default function Campaign() {
       return;
     }
 
-    // Construir FormData para Web3Forms
     const fd = new FormData();
-    // Access key pública de Web3Forms
     fd.append("access_key", "1b334261-cd10-4e37-b63c-7cc7cee5e328");
-
-    // Campos del usuario
     fd.append("name", form.name);
     fd.append("email", form.email);
     fd.append("ig", form.ig);
-
-    // Campos adicionales útiles para tu inbox
     fd.append("subject", "Frequent Seat × Rutina — New signup");
     fd.append("from_name", "Campaign Page");
-    // Consentimientos como texto claro
     fd.append("FrequentSeatConsent", form.fsConsent ? "yes" : "no");
     fd.append("RutinaConsent", form.rutinaConsent ? "yes" : "no");
-
-    // Anti-spam opcional (honeypot). Si quieres, deja este input en el DOM y lo anexas:
-    // fd.append("botcheck", "");
 
     try {
       setLoading(true);
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: fd, // NO pongas Content-Type manualmente con FormData
+        body: fd,
       });
-
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data?.success) {
-        // limpiar UI
         (e.currentTarget)?.reset();
         setForm({
           name: "",
@@ -133,18 +124,30 @@ export default function Campaign() {
         {/* IZQUIERDA: texto centrado */}
         <section className="left">
           <div className="left-inner">
+            {/* LOGOS ARRIBA */}
             <div className="brand">
               <div className="logos">
                 <div className="logo">
                   <Image src={fsLogo} alt="Frequent Seat" />
                 </div>
-                <span className="x">×</span>
+                <span className="x" aria-hidden>×</span>
                 <div className="logo">
-                  {/* Reemplaza por el logo real si lo tienes */}
-                  <span className="rutina-text">Rutina Coffee</span>
+                  {/* Logo Rutina desde /public */}
+                  <Image
+                    src={RUTINA_PUBLIC_SRC}
+                    alt="Rutina Coffee"
+                    width={124}
+                    height={36}
+                    className="logoImg"
+                  />
                 </div>
               </div>
             </div>
+
+            {/* HIGHLIGHTS SIN BULLETS (debajo de los logos) */}
+            <p className="highlights">
+              Conversation panels & live sessions · Pop-ups and exclusive tastings · Member-only drops & invites
+            </p>
 
             <h1 className="title">Be part of the story.</h1>
 
@@ -153,12 +156,6 @@ export default function Campaign() {
               and culture. Sign up to stay close to the moments, the flavors, and the rhythms
               that keep our community alive.
             </p>
-
-            <ul className="bullets">
-              <li>Conversation panels & live sessions</li>
-              <li>Pop-ups and exclusive tastings</li>
-              <li>Member-only drops & invites</li>
-            </ul>
           </div>
         </section>
 
@@ -171,7 +168,6 @@ export default function Campaign() {
                 <p className="req">Required Information</p>
 
                 <form onSubmit={handleSubmit} noValidate>
-                  {/* ---- Access key como campo oculto en el DOM (opcional, ya lo añadimos en FormData arriba) ---- */}
                   <input
                     type="hidden"
                     name="access_key"
@@ -323,7 +319,7 @@ export default function Campaign() {
           display: grid;
           grid-template-columns: 1.3fr 1fr;
           gap: 24px;
-          padding: 110px 24px 24px; /* top padding por navbar fijo */
+          padding: 110px 24px 24px;
           max-width: 1200px;
           margin: 0 auto;
         }
@@ -336,20 +332,18 @@ export default function Campaign() {
           color: #1b1b1b;
           background: radial-gradient(1000px 600px at 20% 20%, #ffd08a 0%, #ffb26b 40%, #f28a4c 70%, #ec6c37 100%);
           overflow: hidden;
-
-          /* Centrado vertical del bloque interno */
           display: flex;
           align-items: center;
           min-height: 70vh;
         }
-        /* Bloque interno centrado y con ancho controlado */
         .left-inner {
           width: 100%;
-          max-width: 720px; /* ajusta 640–800px según prefieras */
-          margin: 0 auto;  /* centra horizontalmente dentro del gradiente */
+          max-width: 720px;
+          margin: 0 auto;
+          text-align: left;
         }
 
-        .brand { display: flex; align-items: center; margin-bottom: 24px; }
+        .brand { display: flex; align-items: center; margin-bottom: 10px; }
         .logos {
           display: inline-flex; align-items: center; gap: 12px;
           background: rgba(255,255,255,0.6);
@@ -357,17 +351,24 @@ export default function Campaign() {
           backdrop-filter: blur(6px);
         }
         .x { font-weight: 700; opacity: 0.7; }
-        .rutina-text { font-weight: 700; letter-spacing: .2px; }
+        .logoImg { display: block; height: auto; width: auto; }
+
+        /* NUEVO: highlights como texto (sin bullets) */
+        .highlights {
+          margin: 10px 0 8px;
+          font-size: 14px;
+          opacity: 0.85;
+          max-width: 60ch;
+        }
 
         .title {
           font-size: clamp(36px, 6vw, 64px);
           line-height: 1.05;
-          margin: 24px 0 12px;
+          margin: 16px 0 12px;
           max-width: 14ch;
           color: #000;
         }
         .lede { max-width: 52ch; font-size: 18px; opacity: 0.9; }
-        .bullets { margin-top: 20px; padding-left: 18px; color: #242424; opacity: 0.9; }
 
         /* DERECHA */
         .right { display: flex; align-items: stretch; }
@@ -413,7 +414,7 @@ export default function Campaign() {
 
         @media (max-width: 1024px) {
           .page { grid-template-columns: 1fr; }
-          .right { order: -1; } /* formulario primero en móvil */
+          .right { order: -1; }
           .left { min-height: 50vh; }
           .left-inner { max-width: 92%; }
         }

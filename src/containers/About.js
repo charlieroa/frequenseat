@@ -34,13 +34,19 @@ const About = ({ data }) => {
                                 placeholder="blur"></Image>
                         </div>
                         <div className="about">
-                            <h2 className="wordsUp">{data.ourPurpose.title}</h2>
-                            <p className="gsapSlideInScroll">
-                                {data.ourPurpose.about}
-                            </p>
-                            <p className="list gsapSlideInScroll">
-                                {data.ourPurpose.list}
-                            </p>
+                            <h2 className="wordsUp">Our Purpose</h2>
+
+      <p className="gsapSlideInScroll">
+        Frequent Seat is a celebration of the profound impact of music and the
+        stories that arise when we experience it together. We are a collective
+        of culture enthusiasts who aim to inspire thoughtful conversations,
+        evoke emotions, and unveil new ways of perceiving our world through music.
+      </p>
+                             <ul className="purpose-list gsapSlideInScroll">
+        <li><strong>YouTube Web Series</strong></li>
+        <li><strong>Social Media content</strong></li>
+        <li><strong>Live Experiences</strong></li>
+      </ul>
                         </div>
                     </div>
                 </Tab>

@@ -50,12 +50,16 @@ const Hero = ({ data }) => {
           width: 12,
           height: 12,
           borderRadius: "50%",
-          background: "#666405", // se sobreescribe con las reglas de abajo
+          background: "#666405",
           margin: "0 5px",
         }}
       />
     ),
   };
+
+  const youtubeVideoId = "fWyXM796PXs";
+  const youtubeWatchUrl = `https://www.youtube.com/watch?v=${youtubeVideoId}`;
+  const youtubeChannelUrl = data?.youtubeUrl || youtubeWatchUrl; // pon aquí tu canal, ej: "https://www.youtube.com/@frequentseat"
 
   return (
     <div className="hero-wrapper">
@@ -98,16 +102,32 @@ const Hero = ({ data }) => {
             </p>
           </div>
 
-          {/* SLIDE 2 — Video centrado + más ancho */}
+          {/* SLIDE 2 — Video centrado + CTA */}
           <div className="hero-video-slide">
-            <div className="video-box">
-              <iframe
-                className="video-iframe"
-                src="https://www.youtube.com/embed/nA0KvWrTj4o"
-                title="YouTube video player"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+            <div className="video-stack">
+              <div className="video-box">
+                <iframe
+                  className="video-iframe"
+                  src={`https://www.youtube.com/embed/${youtubeVideoId}`}
+                  title="YouTube video player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+
+              {/* CTA: Watch now (Otterco) */}
+              <div className="hero-cta">
+                <span className="cta-text">Watch now, streaming on YouTube</span>
+                <a
+                  className="cta-link"
+                  href={youtubeChannelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open our YouTube page"
+                >
+                  Go to our YouTube
+                </a>
+              </div>
             </div>
           </div>
         </Slider>
@@ -125,13 +145,12 @@ const Hero = ({ data }) => {
         .gradient-bg { position: absolute; inset: 0; z-index: 0; }
         .hero-container { position: relative; z-index: 1; height: 100%; }
 
-        /* Slick ocupa todo el alto */
         :global(.slick-slider),
         :global(.slick-list),
         :global(.slick-track) { height: 100%; }
         :global(.slick-slide > div) { height: 100%; width: 100%; }
 
-        /* SLIDE 1: a la izquierda */
+        /* SLIDE 1 */
         .hero-content {
           height: 100%;
           width: 100%;
@@ -141,7 +160,7 @@ const Hero = ({ data }) => {
           text-align: left;
         }
 
-        /* SLIDE 2: centrado y ancho */
+        /* SLIDE 2 */
         .hero-video-slide {
           height: 100%;
           width: 100%;
@@ -149,11 +168,20 @@ const Hero = ({ data }) => {
           box-sizing: border-box;
           display: flex;
           align-items: center;
-          justifyContent: center;
+          justify-content: center;
         }
-        .video-box {
+
+        .video-stack {
           width: 100%;
           max-width: 1400px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 14px;
+        }
+
+        .video-box {
+          width: 100%;
           aspect-ratio: 16 / 9;
           max-height: 78vh;
         }
@@ -165,11 +193,37 @@ const Hero = ({ data }) => {
           display: block;
         }
 
-        /* --------------------------- */
-        /*       Dots por slide        */
-        /* --------------------------- */
+        /* CTA debajo del video */
+        .hero-cta {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .cta-text {
+          font-family: "Otterco", sans-serif; /* letra otterco */
+          font-size: 1.05rem;
+          line-height: 1.3;
+          letter-spacing: 0.2px;
+          opacity: 0.95;
+        }
+        .cta-link {
+          display: inline-block;
+          padding: 10px 16px;
+          border-radius: 999px;
+          text-decoration: none;
+          font-weight: 600;
+          border: 1px solid rgba(0,0,0,0.2);
+          transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .cta-link:hover {
+          transform: translateY(-1px);
+          background-color: rgba(0,0,0,0.05);
+          border-color: rgba(0,0,0,0.3);
+        }
 
-        /* Base */
+        /* Dots */
         :global(.slick-dots li div) {
           width: 12px;
           height: 12px;
@@ -179,37 +233,35 @@ const Hero = ({ data }) => {
           box-shadow: 0 0 0 1px rgba(0,0,0,0.15) inset;
         }
 
-        /* Cuando el SLIDE 1 (index 0) está activo */
         :global(.slick-slider:has(.slick-current[data-index="0"]) .slick-dots li div) {
-          background-color: #666405 !important; /* inactivos */
+          background-color: #666405 !important;
           opacity: 0.8;
         }
         :global(.slick-slider:has(.slick-current[data-index="0"]) .slick-dots li.slick-active div) {
-          background-color: #000000 !important;  /* activo */
+          background-color: #000000 !important;
           opacity: 1;
           box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset;
         }
 
-        /* Cuando el SLIDE 2 (index 1) está activo — colores más vivos */
         :global(.slick-slider:has(.slick-current[data-index="1"]) .slick-dots li div) {
-          background-color: #FFB300 !important; /* inactivos (amarillo vivo) */
+          background-color: #FFB300 !important;
           opacity: 0.95;
         }
         :global(.slick-slider:has(.slick-current[data-index="1"]) .slick-dots li.slick-active div) {
-          background-color: #FF3B00 !important; /* activo (naranja fuerte) */
+          background-color: #FF3B00 !important;
           opacity: 1;
           box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset;
         }
 
         @media (max-width: 992px) {
           .hero-content { padding: 48px 20px; }
-          .video-box { max-width: 1200px; max-height: 70vh; }
+          .video-stack { max-width: 1200px; }
         }
         @media (max-width: 768px) {
           .hero-wrapper { min-height: 70vh; }
           .hero-content { padding: 40px 16px; }
           .hero-video-slide { padding: 12px 8px; }
-          .video-box { max-width: 100%; max-height: 60vh; }
+          .video-stack { max-width: 100%; }
         }
       `}</style>
     </div>
