@@ -414,9 +414,10 @@ export default function Campaign() {
 
         @media (max-width: 1024px) {
           .page { grid-template-columns: 1fr; }
-          .right { order: -1; }
-          .left { min-height: 50vh; }
+          /* AHORA EL TEXTO (left) VA PRIMERO EN MOBILE */
+          .left { order: -1; min-height: 50vh; }
           .left-inner { max-width: 92%; }
+          /* .right queda sin order para que vaya después */
         }
       `}</style>
     </>
