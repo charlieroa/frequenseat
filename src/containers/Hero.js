@@ -274,7 +274,7 @@ const Hero = ({ data }) => {
             .slick-dots
             li
             div) {
-          background-color: #666405 !important;
+          background-color: #575604 !important;
           opacity: 0.8;
         }
         :global(.slick-slider:has(.slick-current[data-index="0"])
