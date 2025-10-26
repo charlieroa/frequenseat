@@ -13,15 +13,11 @@ export default function Campaign() {
     email: "",
     ig: "",
     fsConsent: false,
-    rutinaConsent: false,
   });
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
-
-  // Ruta del logo de Rutina en /public (ajusta extensión si difiere)
-  const RUTINA_PUBLIC_SRC = "/assets/img/rutinacoffee.avif";
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -37,7 +33,6 @@ export default function Campaign() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Invalid e-mail";
     if (!form.ig.trim()) errs.ig = "Required";
     if (!form.fsConsent) errs.fsConsent = "Required";
-    if (!form.rutinaConsent) errs.rutinaConsent = "Required";
     return errs;
   };
 
@@ -51,7 +46,6 @@ export default function Campaign() {
         email: true,
         ig: true,
         fsConsent: true,
-        rutinaConsent: true,
       });
       setErrorMsg("Please complete the required fields.");
       return;
@@ -62,10 +56,9 @@ export default function Campaign() {
     fd.append("name", form.name);
     fd.append("email", form.email);
     fd.append("ig", form.ig);
-    fd.append("subject", "Frequent Seat × Rutina — New signup");
+    fd.append("subject", "Frequent Seat — New signup");
     fd.append("from_name", "Campaign Page");
     fd.append("FrequentSeatConsent", form.fsConsent ? "yes" : "no");
-    fd.append("RutinaConsent", form.rutinaConsent ? "yes" : "no");
 
     try {
       setLoading(true);
@@ -82,7 +75,6 @@ export default function Campaign() {
           email: "",
           ig: "",
           fsConsent: false,
-          rutinaConsent: false,
         });
         setSubmitted(true);
       } else {
@@ -103,7 +95,7 @@ export default function Campaign() {
   return (
     <>
       <Head>
-        <title>Campaign – Frequent Seat × Rutina</title>
+        <title>Campaign – Frequent Seat</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
 
@@ -124,35 +116,19 @@ export default function Campaign() {
         {/* IZQUIERDA: texto centrado */}
         <section className="left">
           <div className="left-inner">
-            {/* LOGOS ARRIBA */}
+            {/* LOGO ARRIBA (solo Frequent Seat) */}
             <div className="brand">
               <div className="logos">
                 <div className="logo">
                   <Image src={fsLogo} alt="Frequent Seat" />
                 </div>
-                <span className="x" aria-hidden>×</span>
-                <div className="logo">
-                  {/* Logo Rutina desde /public, ancho fijo de 81px */}
-                  <Image
-                    src={RUTINA_PUBLIC_SRC}
-                    alt="Rutina Coffee"
-                    width={81}
-                    height={36}
-                    className="logoImg"
-                  />
-                </div>
               </div>
             </div>
-
-            {/* HIGHLIGHTS SIN BULLETS (debajo de los logos) */}
-          
 
             <h1 className="title">Be part of the story.</h1>
 
             <p className="lede">
-              Frequent Seat and Rutina Coffee bring people together through music, coffee,
-              and culture. Sign up to stay close to the moments, the flavors, and the rhythms
-              that keep our community alive.
+              Frequent Seat brings people together through music, stories, and culture. Sign up to stay close to the moments and the rhythms that keep our community alive.
             </p>
           </div>
         </section>
@@ -230,20 +206,6 @@ export default function Campaign() {
                       </span>
                     </label>
                     {touched.fsConsent && errs.fsConsent && <p className="err">{errs.fsConsent}</p>}
-
-                    <label className="check">
-                      <input
-                        type="checkbox"
-                        name="rutinaConsent"
-                        checked={form.rutinaConsent}
-                        onChange={onChange}
-                        onBlur={onBlur}
-                      />
-                      <span>
-                        I agree to receive updates, invitations, and marketing communications from <b>Rutina Coffee</b>.
-                      </span>
-                    </label>
-                    {touched.rutinaConsent && errs.rutinaConsent && <p className="err">{errs.rutinaConsent}</p>}
                   </div>
 
                   {errorMsg && <p className="err overall">{errorMsg}</p>}
@@ -255,18 +217,13 @@ export default function Campaign() {
                   <div className="legal">
                     <p>
                       By submitting this form, you consent to the collection and use of your information by
-                      Frequent Seat and Rutina Coffee for the purposes described above. You may unsubscribe at any time
-                      from either brand’s communications. Your data will not be sold.
-                      Complimentary items are provided free of charge and without obligation.
+                      Frequent Seat for the purposes described above. You may unsubscribe at any time from either brand’s communications.
+                      Your data will not be sold. Complimentary items are provided free of charge and without obligation.
                     </p>
                     <p className="policies">
                       See our{" "}
                       <a href="https://frequentseat.miami/" target="_blank" rel="noreferrer">
                         Frequent Seat Privacy Policy
-                      </a>{" "}
-                      and{" "}
-                      <a href="https://www.rutinacafe.com/" target="_blank" rel="noreferrer">
-                        Rutina Coffee Privacy Policy
                       </a>{" "}
                       for full details.
                     </p>
@@ -348,16 +305,6 @@ export default function Campaign() {
           padding: 8px 12px; border-radius: 999px;
           backdrop-filter: blur(6px);
         }
-        .x { font-weight: 700; opacity: 0.7; }
-        .logoImg { display: block; height: auto; width: auto; }
-
-        /* NUEVO: highlights como texto (sin bullets) */
-        .highlights {
-          margin: 10px 0 8px;
-          font-size: 14px;
-          opacity: 0.85;
-          max-width: 60ch;
-        }
 
         .title {
           font-size: clamp(36px, 6vw, 64px);
@@ -412,10 +359,8 @@ export default function Campaign() {
 
         @media (max-width: 1024px) {
           .page { grid-template-columns: 1fr; }
-          /* AHORA EL TEXTO (left) VA PRIMERO EN MOBILE */
           .left { order: -1; min-height: 50vh; }
           .left-inner { max-width: 92%; }
-          /* .right queda sin order para que vaya después */
         }
       `}</style>
     </>
